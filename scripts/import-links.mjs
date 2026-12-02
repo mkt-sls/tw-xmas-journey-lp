@@ -169,16 +169,16 @@ for (const i of issues) if (i !== roGap) item(i, '');
 // (owner decision); the locked card "Come back tomorrow" text (owner: we change it on our side).
 item(
   'Translated by us (approved by the owner 2026-11-26, not sent to the client)',
-  'Strings the texts sheet does not have. English is the text from the Figma design; German / Dutch / Romanian / Polish are our own translation. The table is below, for the record.',
+  'Strings the texts sheet does not have. English is the text from the Figma design; German / Dutch / Romanian / Polish / Russian / Ukrainian are our own translation (Russian mostly from Jackpot RU); Russian and Ukrainian cards too (no RU / UA tab: numbers from tab DE, EUR). The table is below, for the record.',
 );
 out.push('### Translated by us (approved by the owner 2026-11-26)');
 out.push('');
-out.push('| key | EN (Figma) | DE | NL | RO | PL |');
-out.push('| --- | --- | --- | --- | --- | --- |');
+out.push('| key | EN (Figma) | DE | NL | RO | PL | RU | UA |');
+out.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
 const cell = (x) => String(x ?? '').replace(/\|/g, '\\|');
 for (const key of [...new Set(findings.selfTranslated.map((x) => x.key))]) {
   const v = (lang) => findings.selfTranslated.find((x) => x.lang === lang && x.key === key)?.value;
-  out.push(`| \`${key}\` | ${cell(v('EN'))} | ${cell(v('DE'))} | ${cell(v('NL'))} | ${cell(v('RO_MD'))} | ${cell(v('PL'))} |`);
+  out.push(`| \`${key}\` | ${cell(v('EN'))} | ${cell(v('DE'))} | ${cell(v('NL'))} | ${cell(v('RO_MD'))} | ${cell(v('PL'))} | ${cell(v('RU'))} | ${cell(v('UA'))} |`);
 }
 out.push('');
 fs.writeFileSync(path.join(dataDir, 'ISSUES.md'), out.join('\n'), 'utf8');

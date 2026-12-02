@@ -119,6 +119,10 @@ describe('browser language to market', () => {
     [['de-AT'], 'DE'],
     [['pl-PL'], 'PL'],
     [['pl'], 'PL'],
+    [['ru-RU'], 'RU'],
+    [['ru'], 'RU'],
+    [['uk-UA'], 'UA'],
+    [['uk'], 'UA'],
     [['xx'], 'EN_GBP'],
     [['fr', 'nl'], 'NL'],
     [[], 'EN_GBP'],
@@ -132,7 +136,7 @@ describe('date formatting matches the sheet samples (Dec 7 2026)', () => {
   it.each([
     ['EN', 'DEC 7'], ['RU', '7 ДЕК.'], ['FR_CA', '7 DÉC.'], ['DE', '7. DEZ.'], ['BG', '7 ДЕК.'], ['NL', '7 DEC.'],
     ['RO_MD', '7 DEC.'], ['TR', '7 ARA.'], ['NO', '7. DES.'], ['IT', '7 DIC.'], ['DA', '7. DEC.'], ['SV', '7 DEC.'],
-    ['PL', '7 GRU'],
+    ['PL', '7 GRU'], ['UA', '7 ГРУД.'],
   ])('%s -> %s', (lang, expected) => {
     expect(shortDate(d, lang).replace(/ /g, ' ')).toBe(expected);
   });
@@ -140,6 +144,8 @@ describe('date formatting matches the sheet samples (Dec 7 2026)', () => {
     expect(longDate(new Date(2026, 11, 8), 'EN')).toBe('8 December');
     expect(longDate(new Date(2026, 11, 8), 'DE')).toBe('8. Dezember');
     expect(longDate(new Date(2026, 11, 8), 'PL')).toBe('8 grudnia');
+    expect(longDate(new Date(2026, 11, 8), 'RU')).toBe('8 декабря');
+    expect(longDate(new Date(2026, 11, 8), 'UA')).toBe('8 грудня');
   });
   it('fills templates', () => {
     expect(fill('TOMORROW · {date}', { date: 'DEC 8' })).toBe('TOMORROW · DEC 8');

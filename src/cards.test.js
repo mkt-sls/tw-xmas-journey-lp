@@ -75,6 +75,21 @@ describe('sheet overrides', () => {
     expect(uiFiles['../data/ui/NL.json'].strings.step1_body).toBe('Van 1 t/m 26 december wordt elke dag een nieuwe locatie ontgrendeld.');
     expect(uiFiles['../data/ui/RO_MD.json'].strings.step1_body).toBe('În fiecare zi, între 1 și 26 decembrie, se deblochează o nouă locație.');
   });
+  // Owner 2026-12-02: RU and UA have no tab in the texts sheet; the importer builds them from tab DE (EUR numbers).
+  it('RU and UA have the DE numbers (EUR) and the right plural for free spins', () => {
+    const de = cardFiles['../data/cards/DE.json'].days;
+    const WORDS = { RU: ['ФРИСПИН', 'ФРИСПИНА', 'ФРИСПИНОВ'], UA: ['ФРІСПІН', 'ФРІСПІНИ', 'ФРІСПІНІВ'] };
+    const form = (n) => (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 1 : 2);
+    for (const id of ['RU', 'UA']) {
+      cardFiles[`../data/cards/${id}.json`].days.forEach((d, i) => {
+        expect(d.minDeposit, `${id} day ${d.day}`).toMatchObject({ value: de[i].minDeposit.value, currency: 'EUR' });
+        expect(d.amount.max).toBe(de[i].amount.max);
+        if (d.type === 'fs') expect(d.raw.active[2], `${id} day ${d.day}`).toBe(`${d.amount.freeSpins} ${WORDS[id][form(d.amount.freeSpins)]}`);
+      });
+    }
+    expect(cardFiles['../data/cards/RU.json'].days[1].raw.active[2]).toBe('83 ФРИСПИНА');
+    expect(cardFiles['../data/cards/UA.json'].days[20].raw.active[2]).toBe('81 ФРІСПІН');
+  });
   it('day 21 RO minimum deposit is 300 MDL', () => {
     expect(cardFiles['../data/cards/RO_MDL.json'].days[20].minDeposit.value).toBe(300);
   });
