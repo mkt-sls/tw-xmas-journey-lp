@@ -13,7 +13,7 @@
     {
       "lang": "DE",
       "key": "campaign_title",
-      "value": "Weihnachtsreise"
+      "value": "TOPWIN WEIHNACHTEN"
     },
     {
       "lang": "DE",
@@ -78,7 +78,7 @@
     {
       "lang": "NL",
       "key": "campaign_title",
-      "value": "Kerstreis"
+      "value": "TOPWIN KERST"
     },
     {
       "lang": "NL",
@@ -143,7 +143,7 @@
     {
       "lang": "EN",
       "key": "campaign_title",
-      "value": "Christmas Journey"
+      "value": "TOPWIN CHRISTMAS"
     },
     {
       "lang": "EN",
@@ -318,7 +318,7 @@
     {
       "lang": "PL",
       "key": "campaign_title",
-      "value": "Świąteczna podróż"
+      "value": "TOPWIN ŚWIĘTA"
     },
     {
       "lang": "PL",
@@ -374,6 +374,226 @@
       "lang": "PL",
       "key": "responsible",
       "value": "18+ · Graj odpowiedzialnie"
+    },
+    {
+      "lang": "RU",
+      "key": "cta_primary",
+      "value": "Пополнить и забрать"
+    },
+    {
+      "lang": "RU",
+      "key": "processing",
+      "value": "Обработка..."
+    },
+    {
+      "lang": "RU",
+      "key": "terms_conditions",
+      "value": "Правила и условия"
+    },
+    {
+      "lang": "RU",
+      "key": "how_it_works",
+      "value": "Как это работает"
+    },
+    {
+      "lang": "RU",
+      "key": "step1_title",
+      "value": "Заходи каждый день"
+    },
+    {
+      "lang": "RU",
+      "key": "step1_body",
+      "value": "С 1 по 26 декабря каждый день открывается новая локация."
+    },
+    {
+      "lang": "RU",
+      "key": "step2_title",
+      "value": "Открой подарок"
+    },
+    {
+      "lang": "RU",
+      "key": "step2_body",
+      "value": "Нажми на сияющий подарок дня, чтобы узнать свой бонус."
+    },
+    {
+      "lang": "RU",
+      "key": "step3_title",
+      "value": "Пополнить и забрать"
+    },
+    {
+      "lang": "RU",
+      "key": "campaign_dates",
+      "value": "1–26 декабря · 26 подарков"
+    },
+    {
+      "lang": "RU",
+      "key": "campaign_title",
+      "value": "TOPWIN РОЖДЕСТВО"
+    },
+    {
+      "lang": "RU",
+      "key": "subtitle",
+      "value": "Отправляйся вслед за Сантой по заснеженной английской деревушке. Каждый день открывается новый подарок — открой его и забери бонус."
+    },
+    {
+      "lang": "RU",
+      "key": "today",
+      "value": "СЕГОДНЯ"
+    },
+    {
+      "lang": "RU",
+      "key": "yesterday",
+      "value": "ВЧЕРА · {date}"
+    },
+    {
+      "lang": "RU",
+      "key": "todays_stop",
+      "value": "ОСТАНОВКА ДНЯ · {date}"
+    },
+    {
+      "lang": "RU",
+      "key": "tomorrow",
+      "value": "ЗАВТРА · {date}"
+    },
+    {
+      "lang": "RU",
+      "key": "in_two_days",
+      "value": "ЧЕРЕЗ 2 ДНЯ · {date}"
+    },
+    {
+      "lang": "RU",
+      "key": "missed",
+      "value": "ПРОПУЩЕНО · {date}"
+    },
+    {
+      "lang": "RU",
+      "key": "come_back_on",
+      "value": "Возвращайся {date}, чтобы открыть подарок"
+    },
+    {
+      "lang": "RU",
+      "key": "open_gift",
+      "value": "ОТКРЫТЬ ПОДАРОК"
+    },
+    {
+      "lang": "RU",
+      "key": "unlocks_in",
+      "value": "Откроется через {time}"
+    },
+    {
+      "lang": "RU",
+      "key": "responsible",
+      "value": "18+ · Играйте ответственно"
+    },
+    {
+      "lang": "UA",
+      "key": "cta_primary",
+      "value": "Поповнити та забрати"
+    },
+    {
+      "lang": "UA",
+      "key": "processing",
+      "value": "Обробка..."
+    },
+    {
+      "lang": "UA",
+      "key": "terms_conditions",
+      "value": "Правила та умови"
+    },
+    {
+      "lang": "UA",
+      "key": "how_it_works",
+      "value": "Як це працює"
+    },
+    {
+      "lang": "UA",
+      "key": "step1_title",
+      "value": "Заходь щодня"
+    },
+    {
+      "lang": "UA",
+      "key": "step1_body",
+      "value": "З 1 по 26 грудня щодня відкривається нова локація."
+    },
+    {
+      "lang": "UA",
+      "key": "step2_title",
+      "value": "Відкрий подарунок"
+    },
+    {
+      "lang": "UA",
+      "key": "step2_body",
+      "value": "Натисни на сяйливий подарунок дня, щоб дізнатися свій бонус."
+    },
+    {
+      "lang": "UA",
+      "key": "step3_title",
+      "value": "Поповнити та забрати"
+    },
+    {
+      "lang": "UA",
+      "key": "campaign_dates",
+      "value": "1–26 грудня · 26 подарунків"
+    },
+    {
+      "lang": "UA",
+      "key": "campaign_title",
+      "value": "TOPWIN РІЗДВО"
+    },
+    {
+      "lang": "UA",
+      "key": "subtitle",
+      "value": "Вирушай слідом за Сантою засніженим англійським селищем. Щодня відкривається новий подарунок — відкрий його та забери свій бонус."
+    },
+    {
+      "lang": "UA",
+      "key": "today",
+      "value": "СЬОГОДНІ"
+    },
+    {
+      "lang": "UA",
+      "key": "yesterday",
+      "value": "ВЧОРА · {date}"
+    },
+    {
+      "lang": "UA",
+      "key": "todays_stop",
+      "value": "ЗУПИНКА ДНЯ · {date}"
+    },
+    {
+      "lang": "UA",
+      "key": "tomorrow",
+      "value": "ЗАВТРА · {date}"
+    },
+    {
+      "lang": "UA",
+      "key": "in_two_days",
+      "value": "ЧЕРЕЗ 2 ДНІ · {date}"
+    },
+    {
+      "lang": "UA",
+      "key": "missed",
+      "value": "ПРОПУЩЕНО · {date}"
+    },
+    {
+      "lang": "UA",
+      "key": "come_back_on",
+      "value": "Повертайся {date}, щоб відкрити подарунок"
+    },
+    {
+      "lang": "UA",
+      "key": "open_gift",
+      "value": "ВІДКРИЙ ПОДАРУНОК"
+    },
+    {
+      "lang": "UA",
+      "key": "unlocks_in",
+      "value": "Відкриється через {time}"
+    },
+    {
+      "lang": "UA",
+      "key": "responsible",
+      "value": "18+ · Грайте відповідально"
     }
   ]
 }

@@ -25,6 +25,11 @@ const MARKETS = [
   { id: 'RO_MDL', tab: 'RO', uiLang: 'RO_MD', currency: 'MDL', uiCol: 3, locCol: 2 },
   // Poland (owner 2026-11-26): cards from tab PL; UI ELEMENT has no Polish column, so UI strings and place names are ours (PL_UI, PL_LOCATIONS).
   { id: 'PL', tab: 'PL', uiLang: 'PL', currency: 'PLN', uiCol: null, locCol: null },
+  // Russia and Ukraine (owner 2026-12-02): the texts sheet has no RU / UA tab. Their cards are built below from tab DE (same EUR
+  // numbers, games and days) with our own wording (CYR_CARD); UI strings are ours (OWN_UI). RU place names: LOCATION column
+  // "Русский (RU)" of UI ELEMENT; UA place names: ours (UA_LOCATIONS).
+  { id: 'RU', tab: 'RU', uiLang: 'RU', currency: 'EUR', uiCol: null, locCol: 1 },
+  { id: 'UA', tab: 'UA', uiLang: 'UA', currency: 'EUR', uiCol: null, locCol: null },
 ];
 
 // ---- explicit overrides of the sheets (owner decisions 2026-11-19). Each one is also listed in data/ISSUES.md. ------------
@@ -38,6 +43,8 @@ const STEP1_OVERRIDES = {
   NL: ['1 t/m 25 december', '1 t/m 26 december'],
   RO_MD: ['între 1 și 25 decembrie', 'între 1 și 26 decembrie'],
   PL: ['od 1 do 25 grudnia', 'od 1 do 26 grudnia'],
+  RU: ['С 1 по 25 декабря', 'С 1 по 26 декабря'],
+  UA: ['З 1 по 25 грудня', 'З 1 по 26 грудня'],
 };
 
 // ---- Poland: our wording where the texts sheet has none (UI ELEMENT has no PL column). Listed in ISSUES.md. ----------------
@@ -51,6 +58,38 @@ const PL_UI = {
   step2_title: 'Otwórz prezent',
   step2_body: 'Dotknij świecącego prezentu dnia, aby odkryć swój bonus.',
   step3_title: 'Wpłać i odbierz',
+};
+// ---- Russia / Ukraine: our wording (no RU / UA column in UI ELEMENT). Listed in ISSUES.md. ---------------------------------
+// Russian: Jackpot RU wording (christmas_journey_lp data/ui/RU.json), where TW has the same key. Ukrainian: our translation.
+const RU_UI = {
+  cta_primary: 'Пополнить и забрать',
+  processing: 'Обработка...',
+  terms_conditions: 'Правила и условия',
+  how_it_works: 'Как это работает',
+  step1_title: 'Заходи каждый день',
+  step1_body: 'С 1 по 26 декабря каждый день открывается новая локация.',
+  step2_title: 'Открой подарок',
+  step2_body: 'Нажми на сияющий подарок дня, чтобы узнать свой бонус.',
+  step3_title: 'Пополнить и забрать',
+};
+const UA_UI = {
+  cta_primary: 'Поповнити та забрати',
+  processing: 'Обробка...',
+  terms_conditions: 'Правила та умови',
+  how_it_works: 'Як це працює',
+  step1_title: 'Заходь щодня',
+  step1_body: 'З 1 по 26 грудня щодня відкривається нова локація.',
+  step2_title: 'Відкрий подарунок',
+  step2_body: 'Натисни на сяйливий подарунок дня, щоб дізнатися свій бонус.',
+  step3_title: 'Поповнити та забрати',
+};
+const UA_LOCATIONS = {
+  1: 'Казкове село', 2: 'Вежа місячного сяйва', 3: 'Дім ельфів', 4: 'Золотий міст', 5: 'Снігова пошта',
+  6: 'Пряникова вулиця', 7: 'Крижаний міст', 8: 'Зимовий маяк', 9: 'Дзеркальний лабіринт', 10: 'Сяйливий тунель',
+  11: 'Хатинка гномів', 12: 'Карамельний острів', 13: 'Годинникова вежа', 14: 'Пряниковий потяг', 15: 'Казкова бібліотека',
+  16: 'Підземний лабіринт', 17: 'Пекарня Санти', 18: 'Хмарний замок', 19: 'Квіткова долина', 20: 'Станція летючих саней',
+  21: 'Зимова пристань', 22: 'Вежа різдвяних мелодій', 23: 'Зимовий театр', 24: 'Цукерковий палац', 25: 'Зоряна брама',
+  26: 'Палац Санти',
 };
 const PL_LOCATIONS = {
   1: 'Bajkowa Wioska', 2: 'Wieża Księżycowego Blasku', 3: 'Domek Elfów', 4: 'Złoty Most', 5: 'Śnieżna Poczta',
@@ -89,11 +128,69 @@ function normalisePl() {
   }
 }
 normalisePl();
+// UI strings the sheet has no column for: per market id (PL, RU, UA).
+const OWN_UI = { PL: PL_UI, RU: RU_UI, UA: UA_UI };
+
+// ---- Russia / Ukraine: cards built from tab DE (no RU / UA tab in the texts sheet). ---------------------------------------
+// Same layout as tab DE, so buildCards reads them like any tab. Numbers, games and days come from tab DE (EUR); only the words
+// are ours. RU card wording follows Jackpot RU (labels, CTA, locked texts); UA is our translation. Listed in ISSUES.md.
+// Plural of the free-spin count (same rule in RU and UA): 1, 21, 81, 101 (not 11) -> one; 2-4 (not 12-14) -> few; else many.
+const slavicPlural = (n, [one, few, many]) =>
+  n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many;
+const CYR_CARD = {
+  RU: {
+    day: 'ДЕНЬ', monthCaps: 'ДЕКАБРЯ', monthShort: 'дек.', monthLong: 'декабря',
+    bonusType: 'РОЖДЕСТВЕНСКИЙ БОНУС', fsType: 'РОЖДЕСТВЕНСКИЕ ФРИСПИНЫ', upTo: 'ДО', fs: ['ФРИСПИН', 'ФРИСПИНА', 'ФРИСПИНОВ'], on: 'в',
+    min: 'Мин. депозит', wagering: 'Вейджер', validUntil: 'Действует до', cta: 'ПОПОЛНИТЬ И ЗАБРАТЬ', credited: '✓ Бонус начислен',
+    expired: 'Срок подарка истёк', terms: 'Полные правила и условия', surprise: 'ПОДАРОК-СЮРПРИЗ', opens: 'Откроется',
+    comeBack: 'Возвращайся завтра, чтобы открыть подарок', locked: 'Закрыто',
+  },
+  UA: {
+    day: 'ДЕНЬ', monthCaps: 'ГРУДНЯ', monthShort: 'груд.', monthLong: 'грудня',
+    bonusType: 'РІЗДВЯНИЙ БОНУС', fsType: 'РІЗДВЯНІ ФРІСПІНИ', upTo: 'ДО', fs: ['ФРІСПІН', 'ФРІСПІНИ', 'ФРІСПІНІВ'], on: 'у',
+    min: 'Мін. депозит', wagering: 'Вейджер', validUntil: 'Діє до', cta: 'ПОПОВНИТИ ТА ЗАБРАТИ', credited: '✓ Бонус нараховано',
+    expired: 'Термін дії подарунка минув', terms: 'Повні правила та умови', surprise: 'ПОДАРУНОК-СЮРПРИЗ', opens: 'Відкриється',
+    comeBack: 'Повертайся завтра, щоб відкрити подарунок', locked: 'Закрито',
+  },
+};
+function buildCyrTab(lang) {
+  const w = CYR_CARD[lang];
+  const rows = [tabs.DE[0]];
+  for (let d = 1; d <= DAYS; d++) {
+    const de = String(tabs.DE[d][0]).split('\n').map((x) => x.trim()).filter(Boolean);
+    const pct = de[2].match(/^(\d+)% BIS ZU (\d+) EUR$/);
+    const fsN = de[2].match(/^(\d+) FREISPIELE$/);
+    if (!pct && !fsN) throw new Error(`DE day ${d}: cannot read amount "${de[2]}"`);
+    const game = fsN ? de[3].match(/^in (.+)$/)?.[1] : null;
+    if (fsN && !game) throw new Error(`DE day ${d}: expected a game line, got "${de[3]}"`);
+    const at = fsN ? 4 : 3;
+    const min = de[at].match(/^Mindesteinzahlung: (\d+) EUR$/)?.[1];
+    const wager = de[at + 1].match(/^Umsatzanforderung: (x\d+)$/)?.[1];
+    const valid = de[at + 2].match(/^Gültig bis: (\d{1,2}:\d{2}), (\d+)\. Dez\.$/);
+    if (!min || !wager || !valid || Number(valid[2]) !== d) throw new Error(`DE day ${d}: unexpected rows ${JSON.stringify(de)}`);
+    const label = `${w.day} ${d} · ${d} ${w.monthCaps}`;
+    const body = [
+      label,
+      fsN ? w.fsType : w.bonusType,
+      fsN ? `${fsN[1]} ${slavicPlural(Number(fsN[1]), w.fs)}` : `${pct[1]}% ${w.upTo} ${pct[2]} EUR`,
+      ...(game ? [`${w.on} ${game}`] : []),
+      `${w.min}: ${min} EUR`,
+      `${w.wagering}: ${wager}`,
+      `${w.validUntil}: ${valid[1]}, ${d} ${w.monthShort}`,
+    ];
+    const locked = [label, w.surprise, `${w.opens} ${d} ${w.monthLong}`, w.comeBack, `${w.locked} · ${d} ${w.monthShort}`, w.terms];
+    rows.push([[...body, w.cta, w.terms], [...body, w.credited, w.terms], [...body, w.expired, w.terms], locked].map((l) => l.join('\n')));
+  }
+  return rows;
+}
+tabs.RU = buildCyrTab('RU');
+tabs.UA = buildCyrTab('UA');
 // Day 21 RO has no minimum-deposit line anywhere: see MDL_FOR_EUR below (22 -> 300 MDL).
 
 // Place names: UI ELEMENT, LOCATION title in A24, header in row 26, days 1-26 in rows 27-52.
 function readLocations(market) {
   if (market.id === 'PL') return Object.fromEntries(Object.entries(PL_LOCATIONS).map(([k, v]) => [k, v]));
+  if (market.id === 'UA') return Object.fromEntries(Object.entries(UA_LOCATIONS).map(([k, v]) => [k, v]));
   const ui = tabs['UI ELEMENT'];
   if (!/LOCATION/i.test(ui[23]?.[0] ?? '')) throw new Error('UI ELEMENT A24 is not the LOCATION title');
   const out = {};
@@ -111,61 +208,62 @@ const issues = []; // sheet findings for the client, plain English
 const selfTranslated = []; // { lang, key, value }
 
 // ---- self-translated / skeleton UI strings -------------------------------------------------
-// Keys the texts sheet does not carry. English = text from Figma file s2CqwGqe0O0FcALhBNlTRe (canvas 58:332, nodes 58:511 / 58:808 / 58:875 / 58:672); DE/NL/RO/PL are OUR translation (listed in ISSUES.md).
+// Keys the texts sheet does not carry. English = text from Figma file s2CqwGqe0O0FcALhBNlTRe (canvas 58:332, nodes 58:511 / 58:808 / 58:875 / 58:672); DE/NL/RO/PL/RU/UA are OUR translation (listed in ISSUES.md;
+// RU mostly from Jackpot RU with Top Win in place of Jackpot).
 const OWN = {
-  brand: { EN: 'Top Win', DE: 'Top Win', NL: 'Top Win', RO_MD: 'Top Win', PL: 'Top Win' },
-  login: { EN: 'Log in', DE: 'Anmelden', NL: 'Inloggen', RO_MD: 'Autentificare', PL: 'Zaloguj się' },
-  register: { EN: 'Register', DE: 'Registrieren', NL: 'Registreren', RO_MD: 'Înregistrare', PL: 'Zarejestruj się' },
+  brand: { EN: 'Top Win', DE: 'Top Win', NL: 'Top Win', RO_MD: 'Top Win', PL: 'Top Win', RU: 'Top Win', UA: 'Top Win' },
+  login: { EN: 'Log in', DE: 'Anmelden', NL: 'Inloggen', RO_MD: 'Autentificare', PL: 'Zaloguj się', RU: 'Войти', UA: 'Увійти' },
+  register: { EN: 'Register', DE: 'Registrieren', NL: 'Registreren', RO_MD: 'Înregistrare', PL: 'Zarejestruj się', RU: 'Регистрация', UA: 'Реєстрація' },
   campaign_dates: {
     EN: '1–26 December · 26 gifts',
     DE: '1.–26. Dezember · 26 Geschenke',
     NL: '1–26 december · 26 cadeaus',
-    RO_MD: '1–26 decembrie · 26 cadouri', PL: '1–26 grudnia · 26 prezentów',
+    RO_MD: '1–26 decembrie · 26 cadouri', PL: '1–26 grudnia · 26 prezentów', RU: '1–26 декабря · 26 подарков', UA: '1–26 грудня · 26 подарунків',
   },
-  campaign_title: { EN: 'TOPWIN CHRISTMAS', DE: 'TOPWIN WEIHNACHTEN', NL: 'TOPWIN KERST', RO_MD: 'Călătoria de Crăciun', PL: 'TOPWIN ŚWIĘTA' },
+  campaign_title: { EN: 'TOPWIN CHRISTMAS', DE: 'TOPWIN WEIHNACHTEN', NL: 'TOPWIN KERST', RO_MD: 'Călătoria de Crăciun', PL: 'TOPWIN ŚWIĘTA', RU: 'TOPWIN РОЖДЕСТВО', UA: 'TOPWIN РІЗДВО' },
   // title in two parts so each language picks its own break: part A white, part B orange gradient. title_join = '1': no gap between the parts on desktop (one word).
-  title_a: { EN: 'TOPWIN', DE: 'TOPWIN', NL: 'TOPWIN', RO_MD: 'Călătoria de', PL: 'TOPWIN' },
-  title_b: { EN: 'CHRISTMAS', DE: 'WEIHNACHTEN', NL: 'KERST', RO_MD: 'Crăciun', PL: 'ŚWIĘTA' },
-  title_join: { EN: undefined, DE: undefined, NL: undefined, RO_MD: undefined, PL: undefined },
+  title_a: { EN: 'TOPWIN', DE: 'TOPWIN', NL: 'TOPWIN', RO_MD: 'Călătoria de', PL: 'TOPWIN', RU: 'TOPWIN', UA: 'TOPWIN' },
+  title_b: { EN: 'CHRISTMAS', DE: 'WEIHNACHTEN', NL: 'KERST', RO_MD: 'Crăciun', PL: 'ŚWIĘTA', RU: 'РОЖДЕСТВО', UA: 'РІЗДВО' },
+  title_join: { EN: undefined, DE: undefined, NL: undefined, RO_MD: undefined, PL: undefined, RU: undefined, UA: undefined },
   subtitle: {
     EN: 'Follow Father Christmas through a snowy English village. A new gift unlocks every day — open it, claim your bonus.',
     DE: 'Folge dem Weihnachtsmann durch ein verschneites englisches Dorf. Jeden Tag wird ein neues Geschenk freigeschaltet – öffne es und sichere dir deinen Bonus.',
     NL: 'Volg de Kerstman door een besneeuwd Engels dorp. Elke dag wordt een nieuw cadeau ontgrendeld – open het en claim je bonus.',
-    RO_MD: 'Urmează-l pe Moș Crăciun printr-un sat englezesc acoperit de zăpadă. În fiecare zi se deblochează un cadou nou – deschide-l și revendică-ți bonusul.', PL: 'Podążaj za Świętym Mikołajem przez zaśnieżoną angielską wioskę. Każdego dnia odblokowuje się nowy prezent – otwórz go i odbierz swój bonus.',
+    RO_MD: 'Urmează-l pe Moș Crăciun printr-un sat englezesc acoperit de zăpadă. În fiecare zi se deblochează un cadou nou – deschide-l și revendică-ți bonusul.', PL: 'Podążaj za Świętym Mikołajem przez zaśnieżoną angielską wioskę. Każdego dnia odblokowuje się nowy prezent – otwórz go i odbierz swój bonus.', RU: 'Отправляйся вслед за Сантой по заснеженной английской деревушке. Каждый день открывается новый подарок — открой его и забери бонус.', UA: 'Вирушай слідом за Сантою засніженим англійським селищем. Щодня відкривається новий подарунок — відкрий його та забери свій бонус.',
   },
-  today: { EN: 'TODAY', DE: 'HEUTE', NL: 'VANDAAG', RO_MD: 'AZI', PL: 'DZIŚ' },
-  yesterday: { EN: 'YESTERDAY · {date}', DE: 'GESTERN · {date}', NL: 'GISTEREN · {date}', RO_MD: 'IERI · {date}', PL: 'WCZORAJ · {date}' },
+  today: { EN: 'TODAY', DE: 'HEUTE', NL: 'VANDAAG', RO_MD: 'AZI', PL: 'DZIŚ', RU: 'СЕГОДНЯ', UA: 'СЬОГОДНІ' },
+  yesterday: { EN: 'YESTERDAY · {date}', DE: 'GESTERN · {date}', NL: 'GISTEREN · {date}', RO_MD: 'IERI · {date}', PL: 'WCZORAJ · {date}', RU: 'ВЧЕРА · {date}', UA: 'ВЧОРА · {date}' },
   todays_stop: {
     EN: 'TODAY’S STOP · {date}',
     DE: 'HEUTIGER HALT · {date}',
     NL: 'STOP VAN VANDAAG · {date}',
-    RO_MD: 'OPRIREA DE AZI · {date}', PL: 'PRZYSTANEK DNIA · {date}',
+    RO_MD: 'OPRIREA DE AZI · {date}', PL: 'PRZYSTANEK DNIA · {date}', RU: 'ОСТАНОВКА ДНЯ · {date}', UA: 'ЗУПИНКА ДНЯ · {date}',
   },
-  tomorrow: { EN: 'TOMORROW · {date}', DE: 'MORGEN · {date}', NL: 'MORGEN · {date}', RO_MD: 'MÂINE · {date}', PL: 'JUTRO · {date}' },
-  in_two_days: { EN: 'IN 2 DAYS · {date}', DE: 'IN 2 TAGEN · {date}', NL: 'OVER 2 DAGEN · {date}', RO_MD: 'PESTE 2 ZILE · {date}', PL: 'ZA 2 DNI · {date}' },
-  missed: { EN: 'MISSED · {date}', DE: 'VERPASST · {date}', NL: 'GEMIST · {date}', RO_MD: 'PIERDUT · {date}', PL: 'PRZEGAPIONY · {date}' },
+  tomorrow: { EN: 'TOMORROW · {date}', DE: 'MORGEN · {date}', NL: 'MORGEN · {date}', RO_MD: 'MÂINE · {date}', PL: 'JUTRO · {date}', RU: 'ЗАВТРА · {date}', UA: 'ЗАВТРА · {date}' },
+  in_two_days: { EN: 'IN 2 DAYS · {date}', DE: 'IN 2 TAGEN · {date}', NL: 'OVER 2 DAGEN · {date}', RO_MD: 'PESTE 2 ZILE · {date}', PL: 'ZA 2 DNI · {date}', RU: 'ЧЕРЕЗ 2 ДНЯ · {date}', UA: 'ЧЕРЕЗ 2 ДНІ · {date}' },
+  missed: { EN: 'MISSED · {date}', DE: 'VERPASST · {date}', NL: 'GEMIST · {date}', RO_MD: 'PIERDUT · {date}', PL: 'PRZEGAPIONY · {date}', RU: 'ПРОПУЩЕНО · {date}', UA: 'ПРОПУЩЕНО · {date}' },
   // Locked card, gift 2 or more days away: the sheet's "Come back tomorrow" would be wrong there (owner 2026-11-26, option 2).
   come_back_on: {
     EN: 'Come back on {date} to unlock this gift',
     DE: 'Komm am {date} wieder und schalte dieses Geschenk frei',
     NL: 'Kom op {date} terug om dit cadeau te ontgrendelen',
-    RO_MD: 'Revino pe {date} pentru a debloca acest cadou', PL: 'Wróć {date}, aby odblokować ten prezent',
+    RO_MD: 'Revino pe {date} pentru a debloca acest cadou', PL: 'Wróć {date}, aby odblokować ten prezent', RU: 'Возвращайся {date}, чтобы открыть подарок', UA: 'Повертайся {date}, щоб відкрити подарунок',
   },
-  open_gift: { EN: 'OPEN GIFT', DE: 'GESCHENK ÖFFNEN', NL: 'CADEAU OPENEN', RO_MD: 'DESCHIDE CADOUL', PL: 'OTWÓRZ PREZENT' },
+  open_gift: { EN: 'OPEN GIFT', DE: 'GESCHENK ÖFFNEN', NL: 'CADEAU OPENEN', RO_MD: 'DESCHIDE CADOUL', PL: 'OTWÓRZ PREZENT', RU: 'ОТКРЫТЬ ПОДАРОК', UA: 'ВІДКРИЙ ПОДАРУНОК' },
   unlocks_in: {
     EN: 'Unlocks in {time}',
     DE: 'Wird freigeschaltet in {time}',
     NL: 'Wordt ontgrendeld over {time}',
-    RO_MD: 'Se deblochează în {time}', PL: 'Odblokowanie za {time}',
+    RO_MD: 'Se deblochează în {time}', PL: 'Odblokowanie za {time}', RU: 'Откроется через {time}', UA: 'Відкриється через {time}',
   },
   responsible: {
     EN: '18+ · Play responsibly',
     DE: '18+ · Verantwortungsvoll spielen',
     NL: '18+ · Speel verantwoord',
-    RO_MD: '18+ · Joacă responsabil', PL: '18+ · Graj odpowiedzialnie',
+    RO_MD: '18+ · Joacă responsabil', PL: '18+ · Graj odpowiedzialnie', RU: '18+ · Играйте ответственно', UA: '18+ · Грайте відповідально',
   },
-  legend_available: { EN: 'Available today', DE: 'Heute verfügbar', NL: 'Vandaag beschikbaar', RO_MD: 'Disponibil azi', PL: 'Dostępny dziś' },
-  legend_missed: { EN: 'Missed', DE: 'Verpasst', NL: 'Gemist', RO_MD: 'Pierdut', PL: 'Przegapiony' },
+  legend_available: { EN: 'Available today', DE: 'Heute verfügbar', NL: 'Vandaag beschikbaar', RO_MD: 'Disponibil azi', PL: 'Dostępny dziś', RU: 'Доступно сегодня', UA: 'Доступно сьогодні' },
+  legend_missed: { EN: 'Missed', DE: 'Verpasst', NL: 'Gemist', RO_MD: 'Pierdut', PL: 'Przegapiony', RU: 'Пропущено', UA: 'Пропущено' },
 };
 
 // ---- helpers -------------------------------------------------------------------------------
@@ -283,7 +381,7 @@ function buildUi(market, cards) {
   const lang = market.uiLang;
   const ui = tabs['UI ELEMENT'];
   const col = market.uiCol;
-  const sheetUi = market.id === 'PL' ? { ...PL_UI } : {
+  const sheetUi = OWN_UI[market.id] ? { ...OWN_UI[market.id] } : {
     cta_primary: ui[1][col],
     processing: ui[2][col],
     terms_conditions: ui[3][col],
@@ -322,7 +420,7 @@ function buildUi(market, cards) {
   // No tracking system exists (owner 2026-11-19): step 3 of "How it works" has only its title (no step3_body key); the sheet's body
   // ("the gift turns green when the bonus is credited") is dropped on purpose.
   // Everything from OWN is our wording (English = skeleton text, other languages = our translation): list it for the client.
-  if (market.id === 'PL') for (const [k, v] of Object.entries(PL_UI)) selfTranslated.push({ lang, key: k, value: v });
+  if (OWN_UI[market.id]) for (const [k, v] of Object.entries(OWN_UI[market.id])) selfTranslated.push({ lang, key: k, value: v });
   for (const k of Object.keys(OWN)) {
     if (k !== 'brand' && !k.startsWith('title_') && !NOT_SHOWN.has(k)) selfTranslated.push({ lang, key: k, value: OWN[k][lang] });
   }

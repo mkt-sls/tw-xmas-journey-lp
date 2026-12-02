@@ -6,7 +6,9 @@
     "de": "DE",
     "nl": "NL",
     "ro": "RO_MDL",
-    "pl": "PL"
+    "pl": "PL",
+    "ru": "RU",
+    "uk": "UA"
   },
   "fallback": "EN_GBP"
 }

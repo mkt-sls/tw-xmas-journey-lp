@@ -36,6 +36,24 @@
     "cardsFile": "data/cards/PL.json"
   },
   {
+    "id": "RU",
+    "uiLang": "RU",
+    "currency": "EUR",
+    "flag": "ru",
+    "flagEmoji": "🇷🇺",
+    "label": "Русский",
+    "cardsFile": "data/cards/RU.json"
+  },
+  {
+    "id": "UA",
+    "uiLang": "UA",
+    "currency": "EUR",
+    "flag": "ua",
+    "flagEmoji": "🇺🇦",
+    "label": "Українська",
+    "cardsFile": "data/cards/UA.json"
+  },
+  {
     "id": "RO_MDL",
     "enabled": false,
     "uiLang": "RO_MD",
