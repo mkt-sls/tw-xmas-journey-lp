@@ -23,7 +23,7 @@
     "currency": "GBP",
     "flag": "gb",
     "flagEmoji": "🇬🇧",
-    "label": "English (UK)",
+    "label": "English",
     "cardsFile": "data/cards/EN_GBP.json"
   },
   {
