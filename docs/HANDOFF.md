@@ -1,4 +1,4 @@
-# Top Win Christmas Journey — handoff 2026-11-26 (page code 654b77d, Poland added)
+# Top Win Christmas Journey — handoff 2026-12-02 (RU and UA added, new titles, new subtitle, link preview)
 
 For the next session. What is live, how the page behaves, what the owner decided.
 
@@ -15,8 +15,8 @@ For the next session. What is live, how the page behaves, what the owner decided
 
 ## Live state
 - Live URL: https://mkt-sls.github.io/tw-xmas-journey-lp/ . GitHub Pages deploys on every push to `main`.
-- Live page code = `654b77d` (merged in `bb2ed1f`, deploy checked: "Polski" is in the live bundle). Later commits on `main` are docs only.
-- Markets on: DE, NL, EN_GBP, PL. Off: RO_MDL.
+- Live page code = the merge `52291eb` (tw-en-label, 2026-12-02) plus the docs commit after it; the earlier merges of that day are listed in the 2026-12-02 section below. Check a deploy by grepping the live bundle for a new string.
+- Markets on: DE, NL, EN_GBP, PL, RU, UA. Off: RO_MDL.
 
 ## How the page behaves (owner decisions, with the code that does it)
 - **Moldova (RO_MDL) is off** (owner 2026-11-26). `"enabled": false` in `data/markets.json`: not in the selector; `?market=RO_MDL`, a saved RO_MDL choice and a Romanian browser all get EN_GBP (`src/market.js`). Not in the build: the plugin in `vite.config.js` drops the market entry, its browser-map languages and its flag; the glob list in `src/i18n.js` excludes `data/cards/RO_MDL.json` and `data/ui/RO_MD.json`. Its data stays in the repo and the import scripts and tests still cover it. To turn it back on: remove `"enabled": false` and the two `!` patterns in `src/i18n.js`, update `src/market.test.js` and the `ro-MD` row in `src/date.test.js`. The locale tables in `src/i18n.js` / `src/market.js` still name `ro-MD` (generic language tables, like TR or IT).
@@ -38,19 +38,26 @@ For the next session. What is live, how the page behaves, what the owner decided
 - **Poland (PL, PLN)**, added 2026-11-26 (owner): cards from tab PL of the texts sheet, numbers checked against the PLN column of TW EUROPE (0 differences). UI ELEMENT has no PL column, so the UI strings (`PL_UI`, `OWN`) and the 26 place names (`PL_LOCATIONS`) in `scripts/import-sheet.mjs` are ours (owner approved; days 8 and 17 shortened to "Zimowa Latarnia" and "Piekarnia Mikołaja"). `normalisePl()` fixes tab PL on import (owner: use the client's text with these fixes): the plural after 2-4 ("83 DARMOWE SPINY", not "DARMOWYCH SPINÓW", 6 cards), the missing game line ("na <game>", from tab EN), and the missing colon after "Min. depozyt", "Wymagany obrót", "Ważne do" (without it the card drops those rows). Locked title keeps the client's "Otwiera się 8 grudnia" (no colon; `opensLong()` handles it). Short date without a dot ("8 GRU"), like tab PL. Selector: "Polski", after English; browser language `pl` picks PL.
 - Kept on purpose vs Jackpot / Figma: Santa scale 0.8 (JP 0.62); footer gap 96 px (JP 74); footer colour lighter than Figma for contrast; today's golden ring fades with the pulse and is hidden under reduced motion.
 
+## Changed on 2026-12-02 (all live after the push of 52291eb)
+- **f69e159 promotion renamed**: titles TOPWIN CHRISTMAS / WEIHNACHTEN / KERST / ŚWIĘTA (EN/DE/NL/PL; RO_MDL unchanged, market off). The browser tab = `campaign_title` per market. A long single word shrinks on phones (DE at 320 = 40.5 px). Logo link and card terms link now open in the same tab (owner).
+- **73b3217 RU and UA markets** (EUR, same links as all markets, no GEO links). The client sheet has no RU/UA tabs: RU place names come from the sheet UI ELEMENT LOCATION column, RU UI mostly from Jackpot RU, UA is all our translation (owner: the client checks the translations; no review tables). Titles TOPWIN РОЖДЕСТВО / TOPWIN РІЗДВО; today label ОСТАНОВКА ДНЯ / ЗУПИНКА ДНЯ; UA button ВІДКРИЙ ПОДАРУНОК. Plural rule for free spins: 1 / 2–4 / 5+, except 11–14. Onest variable font for Cyrillic only (unicode-range U+0400-04FF under the 'Outfit Variable' family; Latin stays Outfit). New Christmas header logo `public/assets/logo-topwin-xmas.svg` (owner file), widths 124 mobile / 169 desktop so the letters match the old logo. Accepted case: RU Dec 22, Santa touches the today label at 390 and 768.
+- **83b0558 hero subtitle** (owner texts, 6 languages, desktop only, one line at 1024 and 1440) and **link preview**: og/twitter tags in `index.html` + `public/assets/og/link-preview.jpg` 1200x630. `og:url` / `og:image` use the GitHub Pages origin; the LAUNCH comment in `index.html` says to change them when the final domain is known (the zip has the same GitHub Pages URLs).
+- **52291eb selector label** "English" (was "English (UK)", left over from the four English markets of Jackpot).
+- **Trap for workers**: never link a temp worktree's `node_modules` as a junction to the main repo's `node_modules`. `git worktree remove --force` followed the junction and emptied the main `node_modules` (restored with `npm ci`).
+
 ## Client
-- Nothing waiting on the client. The owner sent a thank-you in Russian (2026-11-26).
+- Nothing waiting on the client. RU and UA translations are ours; the client checks them (owner 2026-12-02).
 - Tab PL issues (`data/ISSUES.md` items 2 and 3: plural "DARMOWE SPINY" on 6 cards, missing colons and game lines) are fixed on our side in the importer. Not sent to the client; the owner decides whether to tell them. If the client corrects tab PL, the importer accepts both forms.
-- Last sheet reads 2026-11-26: texts sheet edited by the client 12:50 UTC, imported in `7b1d944`; links sheet tab TW EUROPE re-read in Chrome (via `/gviz/tq?tqx=out:html&gid=524100056` + get_page_text), only change was the day 3 bonus name (not shown on the page). Tab PL and the PLN column are used since 2026-11-26 (Poland added).
+- Last sheet reads 2026-11-26 (no sheet change since; RU/UA do not come from sheet tabs): texts sheet edited by the client 12:50 UTC, imported in `7b1d944`; links sheet tab TW EUROPE re-read in Chrome (via `/gviz/tq?tqx=out:html&gid=524100056` + get_page_text), only change was the day 3 bonus name (not shown on the page). Tab PL and the PLN column are used since 2026-11-26 (Poland added).
 
 ## Zip for IT (they put the landing on the domain)
 - `node scripts/package.mjs` (Playwright + Chrome exports) -> `TopWin-ChristmasJourney.zip` in the repo root (gitignored). Ported from Jackpot (owner 2026-11-27, option 1): files at the zip root, `status.json` = `{ "available": "true" }`, `image.jpg` = 1920x930 desktop shot (EN_GBP, clock faked to 5 Dec 2026 12:00).
 - The zip is a `VITE_CLIENT=1` build: `?date=` is compiled out (`src/main.js`, `parseNow(..., allowOverride)` in `src/date.js`), so a visitor on the domain cannot open a future day. The script proves it (`?date=2026-12-24` still shows day 5). The GitHub Pages build keeps `?date=` for QA.
 - The script fails on unexpected file types (the asset notes moved from `public/assets/README.md` to `docs/assets-README.md`, as Jackpot `cf4d094`; they were on the live site before) and on files of a market that is off (RO_MDL). No link obfuscation (Jackpot has it; not asked for TW).
-- Delivered 2026-11-27 from the commit that added the script (see `git log`): markets DE, NL, EN_GBP, PL. Rebuild the zip after any change to the page.
+- Delivered 2026-11-27 (markets DE, NL, EN_GBP, PL) and again 2026-12-02 after the push of 52291eb: markets DE, NL, EN_GBP, PL, RU, UA; includes og/link-preview.jpg and the Onest font. Rebuild the zip after any change to the page.
 
 ## Next tasks
-1. Nothing started and nothing waiting on the client. If either sheet changes again, re-import as in docs/PLAN.md and compare cell by cell first. The links sheet dump now has the PLN column: copy it too.
+1. Nothing started and nothing waiting. If either sheet changes again, re-import as in docs/PLAN.md and compare cell by cell first. The links sheet dump now has the PLN column: copy it too.
 2. Optional, for completeness: check-texts and check-modal-jump on `654b77d`, all markets (PL never ran them); check-line-ink on PL at the other widths (360, 375, 414, 1024, 1440, 1920; only 320 and 390 ran).
    Last results (2026-11-26, PL branch): `npm test` 124/124, build ok; on PL: check-santa 112/112, check-label-centre --mobile 0 fails, check-header all pass, check-line-ink 320 + 390 only the title pair below (known non-issue). Earlier markets: unchanged since the card-dates branch, where all checks passed.
 
@@ -68,7 +75,7 @@ For the next session. What is live, how the page behaves, what the owner decided
 - Texts and place names: Google Sheet `1OfbBN6d6mei4t0iReU_ZNNVelqjQwl3fBxh-aGpzwAY` (tabs DE, NL, EN, RO, PL; UI ELEMENT with LOCATION table rows 27–52, no PL column).
 - Numbers and links: sheet `1qpxJhrKTPyaUyGmJRrwPQNbh4T8s7458HJCCi2QwiTo`, tab **TW EUROPE** only (tab JP = Jackpot, never).
 - Figma: file `s2CqwGqe0O0FcALhBNlTRe`, canvas `58:332`. Asset map: `docs/assets-README.md`.
-- Markets: DE (EUR), NL (EUR), EN_GBP (GBP), PL (PLN), RO_MDL (MDL, off). 26 days, 1–26 December 2026. One deposit link per day on `top-win.global` with the day code (card deposit button). Footer "18+ · Play responsibly".
+- Markets: DE (EUR), NL (EUR), EN_GBP (GBP), PL (PLN), RU (EUR), UA (EUR), RO_MDL (MDL, off). 26 days, 1–26 December 2026. One deposit link per day on `top-win.global` with the day code (card deposit button). Footer "18+ · Play responsibly".
 
 ## How to run
 `npm ci`, then `npm run dev`, `npm test`, `npm run build`. Re-import steps: `docs/PLAN.md`.
