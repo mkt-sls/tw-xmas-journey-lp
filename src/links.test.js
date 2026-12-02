@@ -9,7 +9,7 @@ describe('per-day deposit links', () => {
     expect(links.map((l) => l.day)).toEqual(Array.from({ length: 26 }, (_, i) => i + 1));
     links.forEach((l) => expect(l.date).toBe(`2026-12-${String(l.day).padStart(2, '0')}`));
   });
-  it('every link is on top-win.global and its promocode param equals the day promo code', () => {
+  it('every link is on top-win.global (the only deposit host) and its promocode param equals the day promo code', () => {
     for (const l of links) {
       const u = new URL(l.deposit);
       expect(u.hostname, `day ${l.day}`).toBe('top-win.global');
