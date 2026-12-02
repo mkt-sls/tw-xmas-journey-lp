@@ -6,7 +6,7 @@ Skeleton copied from the Jackpot Christmas Journey LP and re-labelled for Top Wi
 - 26 days, 1–26 December 2026.
 - Markets: DE (EUR, de), NL (EUR, nl), EN_GBP (GBP, en), PL (PLN, pl; added 2026-11-26), RO_MDL (MDL, ro; off since 2026-11-26). Fallback market: EN_GBP.
 - One deposit link per day on `top-win.global`, with that day's promo code, for all markets.
-- Header: only the logo and the market selector, no LOG IN and no REGISTER, desktop and mobile (owner 2026-11-24). The day link stays on the card deposit button. T&C ("Full terms & conditions" on the card) opens https://top-win-uk.top/en/bonus-policy on every market and day, in a new tab (owner 2026-11-24). No T&C link in the footer.
+- Header: only the logo and the market selector, no LOG IN and no REGISTER, desktop and mobile (owner 2026-11-24). The day link stays on the card deposit button. T&C ("Full terms & conditions" on the card) opens https://top-win-uk.top/en/bonus-policy on every market and day, in a new tab (owner 2026-11-24; changed to the same tab, also for the logo, owner 2026-12-02). No T&C link in the footer.
 - No mini-game here (separate repo).
 - Footer: "18+ · Play responsibly", without BeGambleAware.
 
