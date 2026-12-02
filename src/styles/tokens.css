@@ -1,3 +1,14 @@
+/* Outfit has no Cyrillic. For RU/UA only the Cyrillic letters come from Onest (closest match, owner 2026-12-02), registered under the
+   same family name so Latin text stays real Outfit. Only the Cyrillic subset file is used (not the full Onest css). */
+@font-face {
+  font-family: 'Outfit Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../../node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0400-04FF;
+}
+
 /* Design tokens from the Figma UI kit (file s2CqwGqe0O0FcALhBNlTRe, tokens frame 58:1149).
    Fonts: Outfit (display, headings, buttons) and Inter (body), both self-hosted via @fontsource-variable. */
 :root {

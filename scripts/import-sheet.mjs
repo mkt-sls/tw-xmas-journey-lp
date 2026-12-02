@@ -237,7 +237,7 @@ const OWN = {
     EN: 'TODAY’S STOP · {date}',
     DE: 'HEUTIGER HALT · {date}',
     NL: 'STOP VAN VANDAAG · {date}',
-    RO_MD: 'OPRIREA DE AZI · {date}', PL: 'PRZYSTANEK DNIA · {date}', RU: 'СЕГОДНЯ · {date}', UA: 'СЬОГОДНІ · {date}',
+    RO_MD: 'OPRIREA DE AZI · {date}', PL: 'PRZYSTANEK DNIA · {date}', RU: 'ОСТАНОВКА ДНЯ · {date}', UA: 'ЗУПИНКА ДНЯ · {date}',
   },
   tomorrow: { EN: 'TOMORROW · {date}', DE: 'MORGEN · {date}', NL: 'MORGEN · {date}', RO_MD: 'MÂINE · {date}', PL: 'JUTRO · {date}', RU: 'ЗАВТРА · {date}', UA: 'ЗАВТРА · {date}' },
   in_two_days: { EN: 'IN 2 DAYS · {date}', DE: 'IN 2 TAGEN · {date}', NL: 'OVER 2 DAGEN · {date}', RO_MD: 'PESTE 2 ZILE · {date}', PL: 'ZA 2 DNI · {date}', RU: 'ЧЕРЕЗ 2 ДНЯ · {date}', UA: 'ЧЕРЕЗ 2 ДНІ · {date}' },
@@ -249,7 +249,7 @@ const OWN = {
     NL: 'Kom op {date} terug om dit cadeau te ontgrendelen',
     RO_MD: 'Revino pe {date} pentru a debloca acest cadou', PL: 'Wróć {date}, aby odblokować ten prezent', RU: 'Возвращайся {date}, чтобы открыть подарок', UA: 'Повертайся {date}, щоб відкрити подарунок',
   },
-  open_gift: { EN: 'OPEN GIFT', DE: 'GESCHENK ÖFFNEN', NL: 'CADEAU OPENEN', RO_MD: 'DESCHIDE CADOUL', PL: 'OTWÓRZ PREZENT', RU: 'ОТКРЫТЬ ПОДАРОК', UA: 'ВІДКРИЙ ДАРУНОК' },
+  open_gift: { EN: 'OPEN GIFT', DE: 'GESCHENK ÖFFNEN', NL: 'CADEAU OPENEN', RO_MD: 'DESCHIDE CADOUL', PL: 'OTWÓRZ PREZENT', RU: 'ОТКРЫТЬ ПОДАРОК', UA: 'ВІДКРИЙ ПОДАРУНОК' },
   unlocks_in: {
     EN: 'Unlocks in {time}',
     DE: 'Wird freigeschaltet in {time}',

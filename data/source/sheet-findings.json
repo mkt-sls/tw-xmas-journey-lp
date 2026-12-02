@@ -448,7 +448,7 @@
     {
       "lang": "RU",
       "key": "todays_stop",
-      "value": "СЕГОДНЯ · {date}"
+      "value": "ОСТАНОВКА ДНЯ · {date}"
     },
     {
       "lang": "RU",
@@ -558,7 +558,7 @@
     {
       "lang": "UA",
       "key": "todays_stop",
-      "value": "СЬОГОДНІ · {date}"
+      "value": "ЗУПИНКА ДНЯ · {date}"
     },
     {
       "lang": "UA",
@@ -583,7 +583,7 @@
     {
       "lang": "UA",
       "key": "open_gift",
-      "value": "ВІДКРИЙ ДАРУНОК"
+      "value": "ВІДКРИЙ ПОДАРУНОК"
     },
     {
       "lang": "UA",
