@@ -122,11 +122,11 @@ const OWN = {
     NL: '1–26 december · 26 cadeaus',
     RO_MD: '1–26 decembrie · 26 cadouri', PL: '1–26 grudnia · 26 prezentów',
   },
-  campaign_title: { EN: 'Christmas Journey', DE: 'Weihnachtsreise', NL: 'Kerstreis', RO_MD: 'Călătoria de Crăciun', PL: 'Świąteczna podróż' },
+  campaign_title: { EN: 'TOPWIN CHRISTMAS', DE: 'TOPWIN WEIHNACHTEN', NL: 'TOPWIN KERST', RO_MD: 'Călătoria de Crăciun', PL: 'TOPWIN ŚWIĘTA' },
   // title in two parts so each language picks its own break: part A white, part B orange gradient. title_join = '1': no gap between the parts on desktop (one word).
-  title_a: { EN: 'Christmas', DE: 'Weihnachts', NL: 'Kerst', RO_MD: 'Călătoria de', PL: 'Świąteczna' },
-  title_b: { EN: 'Journey', DE: 'reise', NL: 'reis', RO_MD: 'Crăciun', PL: 'podróż' },
-  title_join: { EN: undefined, DE: '1', NL: '1', RO_MD: undefined, PL: undefined },
+  title_a: { EN: 'TOPWIN', DE: 'TOPWIN', NL: 'TOPWIN', RO_MD: 'Călătoria de', PL: 'TOPWIN' },
+  title_b: { EN: 'CHRISTMAS', DE: 'WEIHNACHTEN', NL: 'KERST', RO_MD: 'Crăciun', PL: 'ŚWIĘTA' },
+  title_join: { EN: undefined, DE: undefined, NL: undefined, RO_MD: undefined, PL: undefined },
   subtitle: {
     EN: 'Follow Father Christmas through a snowy English village. A new gift unlocks every day — open it, claim your bonus.',
     DE: 'Folge dem Weihnachtsmann durch ein verschneites englisches Dorf. Jeden Tag wird ein neues Geschenk freigeschaltet – öffne es und sichere dir deinen Bonus.',
