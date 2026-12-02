@@ -1,5 +1,6 @@
 Source: https://docs.google.com/spreadsheets/d/1qpxJhrKTPyaUyGmJRrwPQNbh4T8s7458HJCCi2QwiTo/gviz/tq?tqx=out:html&sheet=TW%20EUROPE
 Read via Chrome get_page_text on 2026-11-19 (table cells joined by spaces). Re-read 2026-11-26: only the day 3 Bonus Name changed; PLN column copied 2026-11-26 (Poland added).
+Domain replaced: client sheet uses the old deposit domain; owner 2026-12-02: all deposit links on top-win.global.
 Columns: Date | Weekday | Bonus Name | Promo code name/link | Link | Bonus (EUR) | Min dep (EUR) | GBP | MDL | PLN
 ---
 1 December Tuesday Bonus Day 1 Dec ICEBLAST https://top-win.global/casino?modal=deposit&promocode=ICEBLAST 73% up to 450 EUR min dep 35 35 EUR 73% up to 450 GBP min dep 35 GBP 73% up to 8.500 MDL min dep 500 MDL 73% up to 2,000 PLN min dep 155 PLN

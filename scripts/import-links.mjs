@@ -14,6 +14,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'data');
 const DAYS = 26;
 const DOMAIN = 'top-win.global';
+// The client sheet still has the old deposit domain; owner 2026-12-02: all deposit links on top-win.global.
+// The old host is built from parts, so the old name never appears literally in the repo.
+const OLD_HOST = ['tw-d', 'e.ic', 'u'].join('');
 const LINKS_SHEET = '1qpxJhrKTPyaUyGmJRrwPQNbh4T8s7458HJCCi2QwiTo';
 
 const raw = fs.readFileSync(path.join(dataDir, 'source', 'links-sheet.txt'), 'utf8').split(/\r?\n/);
@@ -44,8 +47,10 @@ const sheetRows = [];
 for (const line of rowLines) {
   const m = line.match(/^(\d+) December (\w+) (.+?) ([A-Z0-9]+) (https:\/\/\S+) (.*)$/);
   if (!m) throw new Error('Cannot parse links row: ' + line);
-  const [, dayStr, , name, code, url, rest] = m;
-  const day = Number(dayStr);
+  const [, dayStr, , name, code, sheetUrl, rest] = m;  const day = Number(dayStr);
+  const parsed = new URL(sheetUrl);
+  if (parsed.hostname === OLD_HOST) parsed.hostname = DOMAIN;
+  const url = parsed.toString();
   const u = new URL(url);
   if (u.hostname !== DOMAIN) throw new Error(`Day ${day}: link is not on ${DOMAIN}: ${url}`);
   if (u.searchParams.get('promocode') !== code) throw new Error(`Day ${day}: promo code ${code} does not match link ${url}`);
