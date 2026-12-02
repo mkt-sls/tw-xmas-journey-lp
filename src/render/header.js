@@ -7,7 +7,7 @@ export function renderHeader({ ui, market }) {
   return `
   <header class="header">
     <div class="header__inner">
-      <a class="header__logo" href="${esc(linkFor('logo', market.id))}" aria-label="${esc(ui.brand)}"><img src="${asset('logo-topwin-xmas.svg')}" alt="" width="151" height="35"></a>
+      <a class="header__logo" href="${esc(linkFor('logo', market.id))}" aria-label="${esc(ui.brand)}"><img src="${asset('logo-topwin-xmas.svg')}" alt="" width="169" height="39"></a>
       <div class="header__actions">
         <div class="market" data-market-root>
           <button type="button" class="market__btn" id="market-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="market-list" aria-label="${esc(market.label)} · ${esc(market.currency)}">

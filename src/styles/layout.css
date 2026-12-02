@@ -42,7 +42,7 @@
   min-height: 44px;
 }
 .header__logo img {
-  width: 110.46px;
+  width: 124px;
   height: auto;
 }
 
@@ -322,7 +322,7 @@
 }
 
 .page[data-layout='desktop'] .header__logo img {
-  width: 150.63px;
+  width: 169px;
 }
 
 .page[data-layout='desktop'] .header__actions {
