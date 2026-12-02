@@ -51,6 +51,7 @@ async function setMarket(id, { persist = true } = {}) {
   state.uiLang = market.uiLang;
   if (persist) saveMarket(id);
   document.documentElement.lang = htmlLangFor(market);
+  if (state.ui.campaign_title) document.title = state.ui.campaign_title;
   render();
 }
 
