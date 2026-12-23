@@ -71,6 +71,21 @@
       "value": "18+ · Verantwortungsvoll spielen"
     },
     {
+      "lang": "DE",
+      "key": "ended_title",
+      "value": "Die Aktion ist zu Ende"
+    },
+    {
+      "lang": "DE",
+      "key": "ended_text",
+      "value": "Danke, dass du mit uns gefeiert hast!"
+    },
+    {
+      "lang": "DE",
+      "key": "ended_cta",
+      "value": "Zu Top Win"
+    },
+    {
       "lang": "NL",
       "key": "campaign_dates",
       "value": "1 december – 3 januari · 34 cadeaus"
@@ -134,6 +149,21 @@
       "lang": "NL",
       "key": "responsible",
       "value": "18+ · Speel verantwoord"
+    },
+    {
+      "lang": "NL",
+      "key": "ended_title",
+      "value": "De actie is afgelopen"
+    },
+    {
+      "lang": "NL",
+      "key": "ended_text",
+      "value": "Bedankt dat je met ons hebt gevierd!"
+    },
+    {
+      "lang": "NL",
+      "key": "ended_cta",
+      "value": "Naar Top Win"
     },
     {
       "lang": "EN",
@@ -201,6 +231,21 @@
       "value": "18+ · Play responsibly"
     },
     {
+      "lang": "EN",
+      "key": "ended_title",
+      "value": "The campaign has ended"
+    },
+    {
+      "lang": "EN",
+      "key": "ended_text",
+      "value": "Thank you for celebrating with us!"
+    },
+    {
+      "lang": "EN",
+      "key": "ended_cta",
+      "value": "Go to Top Win"
+    },
+    {
       "lang": "RO_MD",
       "key": "campaign_dates",
       "value": "1–26 decembrie · 26 cadouri"
@@ -264,6 +309,21 @@
       "lang": "RO_MD",
       "key": "responsible",
       "value": "18+ · Joacă responsabil"
+    },
+    {
+      "lang": "RO_MD",
+      "key": "ended_title",
+      "value": "Campania s-a încheiat"
+    },
+    {
+      "lang": "RO_MD",
+      "key": "ended_text",
+      "value": "Îți mulțumim că ai sărbătorit cu noi!"
+    },
+    {
+      "lang": "RO_MD",
+      "key": "ended_cta",
+      "value": "Mergi la Top Win"
     },
     {
       "lang": "PL",
@@ -376,6 +436,21 @@
       "value": "18+ · Graj odpowiedzialnie"
     },
     {
+      "lang": "PL",
+      "key": "ended_title",
+      "value": "Akcja dobiegła końca"
+    },
+    {
+      "lang": "PL",
+      "key": "ended_text",
+      "value": "Dziękujemy za wspólne święta!"
+    },
+    {
+      "lang": "PL",
+      "key": "ended_cta",
+      "value": "Przejdź do Top Win"
+    },
+    {
       "lang": "RU",
       "key": "cta_primary",
       "value": "Пополнить и забрать"
@@ -486,6 +561,21 @@
       "value": "18+ · Играйте ответственно"
     },
     {
+      "lang": "RU",
+      "key": "ended_title",
+      "value": "Акция завершена"
+    },
+    {
+      "lang": "RU",
+      "key": "ended_text",
+      "value": "Спасибо за праздник с нами!"
+    },
+    {
+      "lang": "RU",
+      "key": "ended_cta",
+      "value": "Перейти в Top Win"
+    },
+    {
       "lang": "UA",
       "key": "cta_primary",
       "value": "Поповнити та забрати"
@@ -594,6 +684,21 @@
       "lang": "UA",
       "key": "responsible",
       "value": "18+ · Грайте відповідально"
+    },
+    {
+      "lang": "UA",
+      "key": "ended_title",
+      "value": "Акцію завершено"
+    },
+    {
+      "lang": "UA",
+      "key": "ended_text",
+      "value": "Дякуємо, що святкували з нами!"
+    },
+    {
+      "lang": "UA",
+      "key": "ended_cta",
+      "value": "Перейти до Top Win"
     }
   ]
 }

@@ -51,11 +51,16 @@ export function fitTitle(root, layout) {
   return size;
 }
 
+/** Campaign title, shared with the final page (ended.js). */
+export function introTitle(ui) {
+  return `<h1 class="intro__title"${ui.title_join ? ' data-join' : ''}${hasMarks(`${ui.title_a ?? ''}${ui.title_b ?? ''}${ui.campaign_title ?? ''}`) ? ' data-accent' : ''} aria-label="${esc(ui.campaign_title)}">${title(ui)}</h1>`;
+}
+
 export function renderIntro({ ui }) {
   return `
   <div class="intro">
     <p class="intro__eyebrow">${eyebrow(ui.campaign_dates)}</p>
-    <h1 class="intro__title"${ui.title_join ? ' data-join' : ''}${hasMarks(`${ui.title_a ?? ''}${ui.title_b ?? ''}${ui.campaign_title ?? ''}`) ? ' data-accent' : ''} aria-label="${esc(ui.campaign_title)}">${title(ui)}</h1>
+    ${introTitle(ui)}
     <p class="intro__sub">${escNb(ui.subtitle)}</p>
   </div>`;
 }

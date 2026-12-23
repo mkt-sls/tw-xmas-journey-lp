@@ -342,6 +342,10 @@ const OWN = {
     NL: '18+ · Speel verantwoord',
     RO_MD: '18+ · Joacă responsabil', PL: '18+ · Graj odpowiedzialnie', RU: '18+ · Играйте ответственно', UA: '18+ · Грайте відповідально',
   },
+  // Final page from 4 January (owner 2026-12-23), wording based on Jackpot's campaign_ended.
+  ended_title: { EN: 'The campaign has ended', DE: 'Die Aktion ist zu Ende', NL: 'De actie is afgelopen', RO_MD: 'Campania s-a încheiat', PL: 'Akcja dobiegła końca', RU: 'Акция завершена', UA: 'Акцію завершено' },
+  ended_text: { EN: 'Thank you for celebrating with us!', DE: 'Danke, dass du mit uns gefeiert hast!', NL: 'Bedankt dat je met ons hebt gevierd!', RO_MD: 'Îți mulțumim că ai sărbătorit cu noi!', PL: 'Dziękujemy za wspólne święta!', RU: 'Спасибо за праздник с нами!', UA: 'Дякуємо, що святкували з нами!' },
+  ended_cta: { EN: 'Go to Top Win', DE: 'Zu Top Win', NL: 'Naar Top Win', RO_MD: 'Mergi la Top Win', PL: 'Przejdź do Top Win', RU: 'Перейти в Top Win', UA: 'Перейти до Top Win' },
   legend_available: { EN: 'Available today', DE: 'Heute verfügbar', NL: 'Vandaag beschikbaar', RO_MD: 'Disponibil azi', PL: 'Dostępny dziś', RU: 'Доступно сегодня', UA: 'Доступно сьогодні' },
   legend_missed: { EN: 'Missed', DE: 'Verpasst', NL: 'Gemist', RO_MD: 'Pierdut', PL: 'Przegapiony', RU: 'Пропущено', UA: 'Пропущено' },
 };

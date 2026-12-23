@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  campaignDay, dayState, formatCountdown, nextUnlock, parseNow, relativeKey, secondsUntil, visibleDays, windowStart,
+  campaignDay, campaignOver, dayState, formatCountdown, nextUnlock, parseNow, relativeKey, secondsUntil, visibleDays, windowStart,
 } from './date.js';
 import { marketFromLanguages } from './market.js';
 import { fill, longDate, shortDate } from './i18n.js';
@@ -82,6 +82,18 @@ describe('route window', () => {
     expect(visibleDays(35, 5)).toEqual({ days: [30, 31, 32, 33, 34], todayIndex: -1 });
     expect(windowStart(-30, 3)).toBe(1);
     expect(windowStart(99, 3)).toBe(32);
+  });
+});
+
+describe('campaign over (final page)', () => {
+  const over = (q) => campaignOver(campaignDay(at(q)));
+  it('starts at local midnight of 4 January', () => {
+    expect(over('2027-01-03T23:59:59')).toBe(false);
+    expect(over('2027-01-04T00:00:00')).toBe(true);
+    expect(over('2027-02-01')).toBe(true);
+  });
+  it('is off before and during the campaign', () => {
+    for (const d of ['2026-11-25', '2026-12-01', '2026-12-31', '2027-01-01']) expect(over(d), d).toBe(false);
   });
 });
 
