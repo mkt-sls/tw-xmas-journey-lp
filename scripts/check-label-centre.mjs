@@ -1,15 +1,14 @@
 // Numeric check (mobile): the vertical MIDDLE of every route label equals the vertical MIDDLE of its gift (owner 2026-11-19, ported
 // from Jackpot commits 38af0f5 / 5ec1c40, TW owner decision 2026-11-23).
 //
-//   node scripts/check-label-centre.mjs --mobile [--widths=320,360,375,390,414,430] [--markets=DE,NL] [--dates=before,1-34,ended]
-//                                       [--ended] [--active-only] [--out=FILE.json] [--shots=DIR]
+//   node scripts/check-label-centre.mjs --mobile [--widths=320,360,375,390,414,430] [--markets=DE,NL] [--dates=before,1-34]
+//                                       [--active-only] [--out=FILE.json] [--shots=DIR]
 //
 // --widths: one or more mobile widths (default 320,360,375,390,414,430, the phone widths of check-header), each a FRESH page load per
 //           market x date (no resize). All 6 widths x 4 markets x 28 dates take about 9 minutes; on a small machine run them in two
 //           groups (--widths=320,360,375 then --widths=390,414,430).
 // --dates:  comma list of "before" (2026-11-25, campaign not started: every label locked), a day or day range of December
-//           ("1-34", "8"), and "ended" (2027-01-05, campaign over: every label past). Default: before,1-34,ended (all 36 dates).
-// --ended:  the campaign-ended page only, same as --dates=ended (Jackpot b25df2a; check-texts --ended uses the same date).
+//           ("1-34", "8"). Default: before,1-34. From 4 January the page has no route (src/render/ended.js).
 // --mobile: phone emulation (touch, overlay scrollbars => the stage gets the full viewport width like a real phone, DPR 3).
 // For every width x market x date it opens ?date=...&market=XX (mobile layout), pauses every animation (finite ones such as the
 // day's unlock at their end, today's endless label breathing at t = 0 = scale 1) and measures:
@@ -68,9 +67,8 @@ const OUT = arg('out');
 const SHOTS = arg('shots');
 const TOL = 1; // px
 const MOBILE_EMU = args.includes('--mobile');
-const DATES = (args.includes('--ended') ? 'ended' : arg('dates') || 'before,1-34,ended').split(',').flatMap((p) => {
+const DATES = (arg('dates') || 'before,1-34').split(',').flatMap((p) => {
   if (p === 'before') return [{ key: 'before', date: '2026-11-25' }];
-  if (p === 'ended') return [{ key: 'ended', date: '2027-01-05' }];
   const [a, b = a] = p.split('-').map(Number);
   return Array.from({ length: b - a + 1 }, (_, i) => ({ key: `d${a + i}`, date: new Date(Date.UTC(2026, 11, a + i)).toISOString().slice(0, 10) }));
 });

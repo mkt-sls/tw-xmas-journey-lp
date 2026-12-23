@@ -10,13 +10,14 @@ const RENDERED_KEYS = [
   'today', 'yesterday', 'todays_stop', 'tomorrow', 'in_two_days', 'missed', 'open_gift', 'unlocks_in',
   'locked', 'gift_expired', 'legend_available', 'legend_missed', 'legend_locked',
   'how_it_works', 'step1_title', 'step1_body', 'step2_title', 'step2_body', 'step3_title', 'responsible',
+  'ended_title', 'ended_text', 'ended_cta',
 ];
 // Jackpot-origin or tracking-only keys: they must not exist any more.
 const REMOVED_KEYS = [
   'step3_body', 'campaign_terms', 'day_of', 'gifts_collected', 'next_gift', 'gift_timer', 'campaign_ended',
   'bonus_credited', '26 DAYS', 'be_gamble_aware', 'legend_collected', 'extras',
 ];
-const FORBIDDEN = /collected|credited|turns green|gesammelt|gutgeschrieben|verzameld|bijgeschreven|colectat|creditat|wird grün|groen|verde|has ended|travelling|Deposit before|23:59|gifts collected/i;
+const FORBIDDEN = /collected|credited|turns green|gesammelt|gutgeschrieben|verzameld|bijgeschreven|colectat|creditat|wird grün|groen|verde|travelling|Deposit before|23:59|gifts collected/i;
 
 describe('UI texts', () => {
   for (const m of markets) {

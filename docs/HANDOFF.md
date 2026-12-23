@@ -33,6 +33,14 @@ Mac (since 2026-11-26):
 - Eyebrow at 340 px and narrower: smaller type and padding (`src/styles/layout.css`), so the longer DE / PL period stays on one line at 320.
 - Checks on 2026-12-23 (six markets on): `npm test` 152/152; check-santa 240/240 (26 December - 3 January + ended, 320/390/768/1366); check-label-centre 0 fails (320/360/390); check-header --labels at 320 all pass; check-pulse 4/4; check-modal-jump 36 cycles, 0 jumps (DE, 390 and 1440); check-texts 320/390/768 only the known title box, 1440 clean. Not new, also on days 1-26: check-line-ink at 320 reports PL title and "DARMOWYCH / SPINÓW" (1.4 and 2.4 px); check-headline at 320 reports two-line card buttons on DE, RU, UA (measured with the 15 px scrollbar gutter; on a 320 phone emulation the DE deposit button is one line, RU / UA were not looked at).
 
+## Final page from 4 January (owner 2026-12-23)
+- Approved and pushed by the owner on 2026-12-23 (merge of `tw-campaign-ended`); the zip was rebuilt from it.
+- Replaces the decision of 2026-11-19 ("no message after the campaign"). From local midnight of 4 January (`campaignOver()` in `src/date.js`) the page shows `src/render/ended.js`: title (no date pill, owner), "The campaign has ended", thank-you line, button, Santa. No route, gifts or "How it works". An open card is closed at that midnight.
+- Button: `links.logo` (https://top-win.global), same tab, no promo code.
+- Texts `ended_title`, `ended_text`, `ended_cta`: table `OWN` in `scripts/import-sheet.mjs`, our wording, based on the Jackpot message.
+- `route.js` still has the unused 'end' mode, kept so the file stays comparable with Jackpot. `check-santa` and `check-label-centre` no longer test a date after the campaign.
+- QA: `?date=2027-01-04`; live switch: `?date=2027-01-03T23:59:50`.
+
 ## How the page behaves (owner decisions, with the code that does it)
 - **Moldova (RO_MDL) is off** (owner 2026-11-26). `"enabled": false` in `data/markets.json`: not in the selector; `?market=RO_MDL`, a saved RO_MDL choice and a Romanian browser all get EN_GBP (`src/market.js`). Not in the build: the plugin in `vite.config.js` drops the market entry, its browser-map languages and its flag; the glob list in `src/i18n.js` excludes `data/cards/RO_MDL.json` and `data/ui/RO_MD.json`. Its data stays in the repo and the import scripts and tests still cover it. To turn it back on: remove `"enabled": false` and the two `!` patterns in `src/i18n.js`, update `src/market.test.js` and the `ro-MD` row in `src/date.test.js`. The locale tables in `src/i18n.js` / `src/market.js` still name `ro-MD` (generic language tables, like TR or IT).
 - **Header**: logo + market selector only, like Jackpot. No LOG IN, no REGISTER. Logo centred on every layout, links to https://top-win.global in the same tab (owner 2026-12-02) (`links.logo` in `src/config.js`; where it lands per country is not our task). Selector button at 80% size, tap area 44 px. Styled scrollbars, page scrollbar 8 px. The ui strings `login` / `register` stay in `data/ui` but are not rendered.
@@ -73,6 +81,7 @@ Mac (since 2026-11-26):
 - Delivered 2026-11-27 (markets DE, NL, EN_GBP, PL) and again 2026-12-02 after the push of 5375c29: markets DE, NL, EN_GBP, PL, RU, UA; includes og/link-preview.jpg and the Onest font. Rebuilt 2026-12-23 from `00fbcc4` with days 27-34 and their links (828 KB); the owner sends it to IT. Rebuild the zip after any change to the page.
 
 ## Next tasks
+0. IT must have the zip WITH the final page on the domain before 4 January. Two zips were made on 2026-12-23: the one of 15:37 (828 550 bytes) does not have it.
 1. IT must put the 2026-12-23 zip on the domain before 25 December: that day the desktop route shows day 27 for the first time. Client answer on the EN / PL offers is open. Nothing else is started. If either sheet changes again, re-import as in docs/PLAN.md and compare cell by cell first. The links sheet dump now has the PLN column: copy it too.
 2. Optional, for completeness: check-texts and check-modal-jump on `aac130e`, all markets (PL never ran them); check-line-ink on PL at the other widths (360, 375, 414, 1024, 1440, 1920; only 320 and 390 ran).
    Last results (2026-11-26, PL branch): `npm test` 124/124, build ok; on PL: check-santa 112/112, check-label-centre --mobile 0 fails, check-header all pass, check-line-ink 320 + 390 only the title pair below (known non-issue). Earlier markets: unchanged since the card-dates branch, where all checks passed.
@@ -102,7 +111,7 @@ node scripts/check-header.mjs [--labels] [--resize]   # fresh load per width (~8
 node scripts/check-pulse.mjs
 node scripts/check-modal-jump.mjs                     # one market and width per process if memory is low
 node scripts/check-line-ink.mjs
-node scripts/check-label-centre.mjs [--mobile] [--ended]
+node scripts/check-label-centre.mjs [--mobile]
 node scripts/check-texts.mjs --widths=390 --mobile    # ~6 min per width, one width per process
 ```
 Run ONE check at a time: several Vite servers together hit an EPERM on node_modules/.vite/deps. Narrow long runs with `--markets` / `--widths`.

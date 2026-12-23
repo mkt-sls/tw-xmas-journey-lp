@@ -437,6 +437,100 @@
   font-size: 12px;
 }
 
+/* ================= final page (src/render/ended.js), from 4 January ================= */
+/* footer at the bottom of the screen also when the content is shorter */
+.page[data-ended] {
+  display: flex;
+  flex-direction: column;
+}
+.page[data-ended] main {
+  flex: 1;
+}
+.page[data-ended] .legal {
+  width: 100%;
+  margin-top: 16px;
+  padding-bottom: 20px;
+}
+/* the landscape is taller than this page on short phones: cut it at the page end, or it leaves empty scroll under the footer */
+.page[data-layout='mobile'][data-ended]::before {
+  height: min(763px, 100%);
+  background-position: top center;
+}
+/* the message sits on the landscape too: the dark scrim of the intro reaches down behind it */
+.page[data-layout='mobile'][data-ended] .intro::before {
+  bottom: -150px;
+}
+.ended {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 0;
+  text-align: center;
+}
+.ended__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ended__text {
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.ended .ended__cta { /* two classes: .btn-primary (components.css, loaded later) sets width 100% */
+  width: min(100%, 280px);
+  margin-top: 20px;
+}
+.ended__santa {
+  width: 250px;
+  height: auto;
+  margin-top: 20px;
+  filter: drop-shadow(0 0 13px rgba(255, 231, 163, 0.55));
+}
+
+.page[data-layout='desktop'][data-ended] main::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 110px 0 0;
+  background: url('/assets/landscape-desktop@2x.webp') center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent);
+  mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent);
+  pointer-events: none;
+}
+/* the diagonal bands stay behind the title only and fade out where the landscape starts */
+.page[data-layout='desktop'][data-ended]::before {
+  height: 300px;
+  -webkit-mask-image: linear-gradient(#000 150px, transparent);
+  mask-image: linear-gradient(#000 150px, transparent);
+}
+.page[data-layout='desktop'][data-ended] .intro {
+  height: auto;
+  padding-top: 20px;
+}
+/* no date pill on this page: a little more air above the title */
+.page[data-layout='mobile'][data-ended] .intro {
+  padding-top: 30px;
+}
+.page[data-layout='desktop'] .ended {
+  padding-top: clamp(28px, 5vh, 56px);
+}
+.page[data-layout='desktop'] .ended__title {
+  font-size: 32px;
+}
+.page[data-layout='desktop'] .ended__text {
+  font-size: 18px;
+}
+.page[data-layout='desktop'] .ended__santa {
+  width: clamp(320px, 46vh, 440px); /* 440 = the art's own width */
+  margin-top: clamp(20px, 3.5vh, 40px);
+}
+
 /* Santa hovers over the first stop when today is in slot 0 (Dec 1, or before the campaign): keep the subtitle clear of him on narrower desktops */
 @media (min-width: 1024px) and (max-width: 1500px) {
   .page[data-layout='desktop']:has([data-santa-first]) .intro__sub {

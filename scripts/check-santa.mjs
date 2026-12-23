@@ -63,7 +63,7 @@ const BOARD_PX = {
 
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
-const ALL_DATES = ['2026-11-25', ...Array.from({ length: 34 }, (_, i) => new Date(Date.UTC(2026, 11, i + 1)).toISOString().slice(0, 10)), '2027-01-05'];
+const ALL_DATES = ['2026-11-25', ...Array.from({ length: 34 }, (_, i) => new Date(Date.UTC(2026, 11, i + 1)).toISOString().slice(0, 10))]; // from 4 January there is no route (src/render/ended.js)
 const DATES = arg('--dates', ALL_DATES.join(',')).split(',');
 const SWEEP = args.includes('--sweep');
 const FAILS_ONLY = args.includes('--fails-only');
@@ -232,7 +232,7 @@ async function measure(page, boardPx) {
       add(mobile ? '.label:not(.label--active)' : '.label', 'label');
       if (mobile) add('.label--active', 'today-label');
       // intro text: the line boxes of the text itself, not the full-width paragraph
-      document.querySelectorAll('.intro__eyebrow, .intro__title, .intro__sub, .intro__ended, .how__title').forEach((el) => {
+      document.querySelectorAll('.intro__eyebrow, .intro__title, .intro__sub, .how__title').forEach((el) => {
         const range = document.createRange();
         range.selectNodeContents(el);
         for (const r of range.getClientRects()) if (r.width && r.height) obstacles.push({ kind: 'intro', l: r.left, t: r.top, r: r.right, b: r.bottom });
