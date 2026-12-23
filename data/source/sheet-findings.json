@@ -8,7 +8,7 @@
     {
       "lang": "DE",
       "key": "campaign_dates",
-      "value": "1.–26. Dezember · 26 Geschenke"
+      "value": "1. Dezember – 3. Januar · 34 Geschenke"
     },
     {
       "lang": "DE",
@@ -73,7 +73,7 @@
     {
       "lang": "NL",
       "key": "campaign_dates",
-      "value": "1–26 december · 26 cadeaus"
+      "value": "1 december – 3 januari · 34 cadeaus"
     },
     {
       "lang": "NL",
@@ -138,7 +138,7 @@
     {
       "lang": "EN",
       "key": "campaign_dates",
-      "value": "1–26 December · 26 gifts"
+      "value": "1 December – 3 January · 34 gifts"
     },
     {
       "lang": "EN",
@@ -293,7 +293,7 @@
     {
       "lang": "PL",
       "key": "step1_body",
-      "value": "Każdego dnia, od 1 do 26 grudnia, odblokowuje się nowe miejsce."
+      "value": "Każdego dnia, od 1 grudnia do 3 stycznia, odblokowuje się nowe miejsce."
     },
     {
       "lang": "PL",
@@ -313,7 +313,7 @@
     {
       "lang": "PL",
       "key": "campaign_dates",
-      "value": "1–26 grudnia · 26 prezentów"
+      "value": "1 grudnia – 3 stycznia · 34 prezenty"
     },
     {
       "lang": "PL",
@@ -403,7 +403,7 @@
     {
       "lang": "RU",
       "key": "step1_body",
-      "value": "С 1 по 26 декабря каждый день открывается новая локация."
+      "value": "С 1 декабря по 3 января каждый день открывается новая локация."
     },
     {
       "lang": "RU",
@@ -423,7 +423,7 @@
     {
       "lang": "RU",
       "key": "campaign_dates",
-      "value": "1–26 декабря · 26 подарков"
+      "value": "1 декабря – 3 января · 34 подарка"
     },
     {
       "lang": "RU",
@@ -513,7 +513,7 @@
     {
       "lang": "UA",
       "key": "step1_body",
-      "value": "З 1 по 26 грудня щодня відкривається нова локація."
+      "value": "З 1 грудня по 3 січня щодня відкривається нова локація."
     },
     {
       "lang": "UA",
@@ -533,7 +533,7 @@
     {
       "lang": "UA",
       "key": "campaign_dates",
-      "value": "1–26 грудня · 26 подарунків"
+      "value": "1 грудня – 3 січня · 34 подарунки"
     },
     {
       "lang": "UA",

@@ -154,5 +154,53 @@
     "date": "2026-12-26",
     "promo": "FLAME",
     "deposit": "https://top-win.global/casino?modal=deposit&promocode=FLAME"
+  },
+  {
+    "day": 27,
+    "date": "2026-12-27",
+    "promo": "FIRE91",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=FIRE91"
+  },
+  {
+    "day": 28,
+    "date": "2026-12-28",
+    "promo": "WIN28",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=WIN28"
+  },
+  {
+    "day": 29,
+    "date": "2026-12-29",
+    "promo": "GIFTS",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=GIFTS"
+  },
+  {
+    "day": 30,
+    "date": "2026-12-30",
+    "promo": "XMAS77",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=XMAS77"
+  },
+  {
+    "day": 31,
+    "date": "2026-12-31",
+    "promo": "NY27",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=NY27"
+  },
+  {
+    "day": 32,
+    "date": "2027-01-01",
+    "promo": "BASSX",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=BASSX"
+  },
+  {
+    "day": 33,
+    "date": "2027-01-02",
+    "promo": "SPARKS",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=SPARKS"
+  },
+  {
+    "day": 34,
+    "date": "2027-01-03",
+    "promo": "SWEETS",
+    "deposit": "https://top-win.global/casino?modal=deposit&promocode=SWEETS"
   }
 ]

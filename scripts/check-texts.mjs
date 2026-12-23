@@ -2,8 +2,8 @@
 //
 //   node scripts/check-texts.mjs --widths=390 [--markets=TR,RU] [--out=DIR] [--mobile]
 //
-// Run ONE width per process on a small machine (about 6 minutes per width for 15 markets x 26 days).
-// For every market x day 1-26 x width it collects, from the rendered page and from the opened card (and the market menu):
+// Run ONE width per process on a small machine (about 6 minutes per width for 15 markets x 34 days).
+// For every market x day 1-34 x width it collects, from the rendered page and from the opened card (and the market menu):
 //   every element that owns visible text (header, intro, route labels / chips / countdown, how-it-works steps, footer,
 //   card: day pill, type, headline, game line, term rows, CTA button, T&C link, market menu rows ...)
 // and checks, per element, by numbers:
@@ -267,8 +267,8 @@ async function main() {
         const page = await ctx.newPage();
         const seen = new Set();
         let d = 1, first = true;
-        for (let guard = 0; guard < 30 && seen.size < 26; guard++) {
-          const date = `2026-12-${String(d).padStart(2, '0')}`;
+        for (let guard = 0; guard < 40 && seen.size < 34; guard++) {
+          const date = new Date(Date.UTC(2026, 11, d)).toISOString().slice(0, 10);
           await page.goto(`${base}/?date=${date}&market=${market}`, { waitUntil: 'networkidle' });
           await page.waitForSelector('.gift--active[data-open]');
           await page.evaluate(() => document.fonts.ready);
@@ -286,7 +286,7 @@ async function main() {
           const days = await page.evaluate(() => [...document.querySelectorAll('.gift[data-open]')].map((g) => +g.dataset.open));
           const fresh = days.filter((x) => !seen.has(x));
           days.forEach((x) => seen.add(x));
-          d = Math.min(26, Math.max(...seen) + Math.floor(days.length / 2) + 1);
+          d = Math.min(34, Math.max(...seen) + Math.floor(days.length / 2) + 1);
           for (const day of fresh) {
             await page.evaluate((x) => document.querySelector(`.gift[data-open="${x}"]`).click(), day);
             await page.waitForSelector('.card', { timeout: 8000 });
@@ -297,7 +297,7 @@ async function main() {
             await page.waitForSelector('.card', { state: 'detached', timeout: 8000 });
           }
         }
-        if (seen.size < 26) failures.push({ market, day: null, width, scope: 'run', selector: '', type: 'run', text: '', rule: 'days-missing', values: { reached: seen.size } });
+        if (seen.size < 34) failures.push({ market, day: null, width, scope: 'run', selector: '', type: 'run', text: '', rule: 'days-missing', values: { reached: seen.size } });
         await ctx.close();
       }
       console.log(`width ${width}px done: ${failures.length - before} failures, ${checked} text elements checked so far`);

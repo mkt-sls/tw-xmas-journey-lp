@@ -4,7 +4,7 @@
     "brand": "Top Win",
     "login": "Anmelden",
     "register": "Registrieren",
-    "campaign_dates": "1.–26. Dezember · 26 Geschenke",
+    "campaign_dates": "1. Dezember – 3. Januar · 34 Geschenke",
     "campaign_title": "TOPWIN WEIHNACHTEN",
     "title_a": "TOPWIN",
     "title_b": "WEIHNACHTEN",
@@ -26,7 +26,7 @@
     "terms_conditions": "Teilnahmebedingungen",
     "how_it_works": "So funktioniert’s",
     "step1_title": "Besuche uns jeden Tag",
-    "step1_body": "Vom 1. bis 26. Dezember wird jeden Tag ein neuer Ort freigeschaltet.",
+    "step1_body": "Vom 1. Dezember bis 3. Januar wird jeden Tag ein neuer Ort freigeschaltet.",
     "step2_title": "Öffne das Geschenk",
     "step2_body": "Tippe auf das leuchtende Geschenk des Tages, um deinen Bonus aufzudecken.",
     "step3_title": "Einzahlen & sichern",
@@ -64,6 +64,14 @@
     "23": "Wintertheater",
     "24": "Bonbonpalast",
     "25": "Sternentor",
-    "26": "Palast des Weihnachtsmanns"
+    "26": "Palast des Weihnachtsmanns",
+    "27": "Winterleuchtturm",
+    "28": "Lebkuchenstraße",
+    "29": "Mondscheinturm",
+    "30": "Wichtelhäuschen",
+    "31": "Weihnachtsmanns Bäckerei",
+    "32": "Eisbrücke",
+    "33": "Märchendorf",
+    "34": "Flugschlittenstation"
   }
 }

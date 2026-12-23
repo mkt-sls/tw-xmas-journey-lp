@@ -40,9 +40,10 @@ describe('UI texts', () => {
       expect(ui.strings.step3_title).toBeTruthy();
             expect(Object.keys(ui.strings).filter((k) => k.startsWith('legend_')).sort()).toEqual(['legend_available', 'legend_locked', 'legend_missed']);
     });
-    it(`${m.id}: campaign dates say 1–26 and 26 gifts`, () => {
-      expect(ui.strings.campaign_dates).toMatch(/26.*26/);
-      expect(ui.strings.step1_body).toMatch(/26/);
+    it(`${m.id}: campaign dates say 1 December – 3 January and 34 gifts (RO_MDL, off: 1–26)`, () => {
+      const off = m.id === 'RO_MDL';
+      expect(ui.strings.campaign_dates).toMatch(off ? /26.*26/ : /^1\D+3\D+34 /);
+      for (const v of [ui.strings.campaign_dates, ui.strings.step1_body]) if (!off) expect(v).not.toMatch(/2[56]/);
     });
   }
 });

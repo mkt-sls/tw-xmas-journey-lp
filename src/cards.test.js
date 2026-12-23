@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import markets from '../data/markets.json';
+import { CAMPAIGN } from './config.js';
+import { dayDate } from './date.js';
+
+// RO_MDL is off and has no days 27-34 (owner 2026-12-23).
+const dayCount = (id) => (id === 'RO_MDL' ? 26 : CAMPAIGN.days);
+const iso = (day) => new Date(Date.UTC(2026, 11, day)).toISOString().slice(0, 10);
 
 const cardFiles = import.meta.glob('../data/cards/*.json', { eager: true, import: 'default' });
 const uiFiles = import.meta.glob('../data/ui/*.json', { eager: true, import: 'default' });
@@ -7,20 +13,23 @@ const uiFiles = import.meta.glob('../data/ui/*.json', { eager: true, import: 'de
 describe('card data', () => {
   for (const m of markets) {
     const cards = cardFiles[`../data/cards/${m.id}.json`];
-    it(`${m.id}: 26 days, consistent lines, currency ${m.currency}`, () => {
-      expect(cards.days).toHaveLength(26);
+    it(`${m.id}: ${dayCount(m.id)} days, consistent lines, currency ${m.currency}`, () => {
+      expect(cards.days).toHaveLength(dayCount(m.id));
       cards.days.forEach((d, i) => {
         expect(d.day).toBe(i + 1);
-        expect(d.date).toBe(`2026-12-${String(i + 1).padStart(2, '0')}`);
+        expect(d.date).toBe(iso(i + 1));
         expect(d.location.trim(), `${m.id} day ${d.day} location`).not.toBe('');
         // texts sheet 2026-11-26: "Wagering: x20" and "Valid until: 23:59, <day> Dec" right after the min deposit, in every active card
         expect(d.wagering).toMatch(/:\s*x20$/);
-        expect(d.validUntil).toMatch(new RegExp(`:\\s*23:59,\\s*${d.day}\\b`));
-        expect(d.raw.active.indexOf(d.wagering)).toBe(d.raw.active.indexOf(d.minDeposit.text) + 1);
-        expect(d.raw.active.indexOf(d.validUntil)).toBe(d.raw.active.indexOf(d.minDeposit.text) + 2);
+        expect(d.validUntil).toMatch(new RegExp(`:\\s*23:59,\\s*${dayDate(d.day).getDate()}\\b`));
+        // days 27+ of DE / NL / RU / UA: free spins have a "bet per spin" row after the min deposit (texts sheet 2026-12-23)
+        const bet = d.day > 26 && d.type === 'fs' && m.currency === 'EUR' ? 1 : 0;
+        if (bet) expect(d.raw.active[5]).toMatch(/: 0,[12]0 EUR$/);
+        expect(d.raw.active.indexOf(d.wagering)).toBe(d.raw.active.indexOf(d.minDeposit.text) + 1 + bet);
+        expect(d.raw.active.indexOf(d.validUntil)).toBe(d.raw.active.indexOf(d.minDeposit.text) + 2 + bet);
         expect(d.minDeposit.currency).toBe(m.currency);
         expect(d.minDeposit.value).toBeGreaterThan(0);
-        const expectLines = d.type === 'fs' ? 9 : 8;
+        const expectLines = (d.type === 'fs' ? 9 : 8) + bet;
         expect(d.raw.active).toHaveLength(expectLines);
         expect(d.raw.expired).toHaveLength(expectLines);
         expect(d.raw.locked).toHaveLength(6);
@@ -30,9 +39,12 @@ describe('card data', () => {
       });
     });
   }
-  it('all markets agree on type, percent / free spins per day', () => {
-    const base = cardFiles['../data/cards/EN_GBP.json'].days;
+  // Days 27-34: the texts sheet has other offers in EN / PL than in DE / NL, so those days are compared per group.
+  it('all markets agree on type, percent / free spins per day (days 27+: EUR markets, and EN with PL)', () => {
+    const en = cardFiles['../data/cards/EN_GBP.json'].days;
+    const de = cardFiles['../data/cards/DE.json'].days;
     for (const m of markets) {
+      const base = m.currency === 'EUR' ? [...en.slice(0, 26), ...de.slice(26)] : en;
       cardFiles[`../data/cards/${m.id}.json`].days.forEach((d, i) => {
         expect(d.type).toBe(base[i].type);
         expect(d.amount.percent).toBe(base[i].amount.percent);
@@ -70,9 +82,9 @@ describe('sheet overrides', () => {
         expect(v, `${m.uiLang}.${k}`).not.toMatch(/1\s*(–|-|bis|t\/m|și)\s*25|25\.?\s*(December|Dezember|december|decembrie|DECEMBER|DEZEMBER|DECEMBRIE)|25 (gifts|Geschenke|cadeaus|cadouri)/i);
       }
     }
-    expect(uiFiles['../data/ui/EN.json'].strings.step1_body).toBe('A new location unlocks each day, 1–26 December.');
-    expect(uiFiles['../data/ui/DE.json'].strings.step1_body).toBe('Vom 1. bis 26. Dezember wird jeden Tag ein neuer Ort freigeschaltet.');
-    expect(uiFiles['../data/ui/NL.json'].strings.step1_body).toBe('Van 1 t/m 26 december wordt elke dag een nieuwe locatie ontgrendeld.');
+    expect(uiFiles['../data/ui/EN.json'].strings.step1_body).toBe('A new location unlocks each day, 1 December – 3 January.');
+    expect(uiFiles['../data/ui/DE.json'].strings.step1_body).toBe('Vom 1. Dezember bis 3. Januar wird jeden Tag ein neuer Ort freigeschaltet.');
+    expect(uiFiles['../data/ui/NL.json'].strings.step1_body).toBe('Van 1 december t/m 3 januari wordt elke dag een nieuwe locatie ontgrendeld.');
     expect(uiFiles['../data/ui/RO_MD.json'].strings.step1_body).toBe('În fiecare zi, între 1 și 26 decembrie, se deblochează o nouă locație.');
   });
   // Owner 2026-12-02: RU and UA have no tab in the texts sheet; the importer builds them from tab DE (EUR numbers).
@@ -103,7 +115,7 @@ describe('ui data', () => {
         if (k !== 'be_gamble_aware') expect(v, `${m.uiLang}.${k}`).not.toBe('');
       }
       expect(ui.strings.responsible).toContain('18+');
-      expect(ui.strings.step1_body).toContain('26');
+      expect(ui.strings.step1_body).toMatch(m.id === 'RO_MDL' ? /26/ : /1.*3/);
     });
   }
 });

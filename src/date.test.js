@@ -8,7 +8,7 @@ import { fill, longDate, shortDate } from './i18n.js';
 const at = (q) => parseNow('?date=' + q);
 const states = (q) => {
   const today = campaignDay(at(q));
-  return Array.from({ length: 26 }, (_, i) => dayState(i + 1, today));
+  return Array.from({ length: 34 }, (_, i) => dayState(i + 1, today));
 };
 
 describe('day states from ?date=', () => {
@@ -20,19 +20,19 @@ describe('day states from ?date=', () => {
     expect(s[0]).toBe('active');
     expect(s.slice(1).every((x) => x === 'locked')).toBe(true);
   });
-  it('2026-12-07: 1-6 missed, 7 active, 8-26 locked', () => {
+  it('2026-12-07: 1-6 missed, 7 active, 8-34 locked', () => {
     const s = states('2026-12-07');
     expect(s.slice(0, 6).every((x) => x === 'missed')).toBe(true);
     expect(s[6]).toBe('active');
     expect(s.slice(7).every((x) => x === 'locked')).toBe(true);
   });
-  it('2026-12-26: 1-25 missed, 26 active', () => {
-    const s = states('2026-12-26');
-    expect(s.slice(0, 25).every((x) => x === 'missed')).toBe(true);
-    expect(s[25]).toBe('active');
+  it('2027-01-03: 1-33 missed, 34 active', () => {
+    const s = states('2027-01-03');
+    expect(s.slice(0, 33).every((x) => x === 'missed')).toBe(true);
+    expect(s[33]).toBe('active');
   });
-  it('2026-12-27: everything missed', () => {
-    expect(states('2026-12-27').every((s) => s === 'missed')).toBe(true);
+  it('2027-01-04: everything missed', () => {
+    expect(states('2027-01-04').every((s) => s === 'missed')).toBe(true);
   });
   it('day switches at local midnight', () => {
     expect(campaignDay(at('2026-12-07T23:59:59'))).toBe(7);
@@ -69,19 +69,19 @@ describe('route window', () => {
     expect(visibleDays(2, 5)).toEqual({ days: [1, 2, 3, 4, 5], todayIndex: 1 });
   });
   it('desktop: clamps at the end', () => {
-    expect(visibleDays(26, 5)).toEqual({ days: [22, 23, 24, 25, 26], todayIndex: 4 });
-    expect(visibleDays(25, 5)).toEqual({ days: [22, 23, 24, 25, 26], todayIndex: 3 });
+    expect(visibleDays(34, 5)).toEqual({ days: [30, 31, 32, 33, 34], todayIndex: 4 });
+    expect(visibleDays(33, 5)).toEqual({ days: [30, 31, 32, 33, 34], todayIndex: 3 });
   });
   it('mobile: 3 days, clamped', () => {
     expect(visibleDays(7, 3)).toEqual({ days: [6, 7, 8], todayIndex: 1 });
     expect(visibleDays(1, 3).days).toEqual([1, 2, 3]);
-    expect(visibleDays(26, 3).days).toEqual([24, 25, 26]);
+    expect(visibleDays(34, 3).days).toEqual([32, 33, 34]);
   });
   it('before / after the campaign', () => {
     expect(visibleDays(0, 5)).toEqual({ days: [1, 2, 3, 4, 5], todayIndex: -1 });
-    expect(visibleDays(27, 5)).toEqual({ days: [22, 23, 24, 25, 26], todayIndex: -1 });
+    expect(visibleDays(35, 5)).toEqual({ days: [30, 31, 32, 33, 34], todayIndex: -1 });
     expect(windowStart(-30, 3)).toBe(1);
-    expect(windowStart(99, 3)).toBe(24);
+    expect(windowStart(99, 3)).toBe(32);
   });
 });
 
@@ -146,6 +146,16 @@ describe('date formatting matches the sheet samples (Dec 7 2026)', () => {
     expect(longDate(new Date(2026, 11, 8), 'PL')).toBe('8 grudnia');
     expect(longDate(new Date(2026, 11, 8), 'RU')).toBe('8 декабря');
     expect(longDate(new Date(2026, 11, 8), 'UA')).toBe('8 грудня');
+  });
+  it('January dates: days 27-34 cross the new year (owner 2026-12-23)', () => {
+    expect(campaignDay(at('2026-12-31T23:59:59'))).toBe(31);
+    expect(campaignDay(at('2027-01-01T00:00:00'))).toBe(32);
+    expect(campaignDay(at('2027-01-03T23:59:59'))).toBe(34);
+    const jan1 = new Date(2027, 0, 1);
+    const short = { EN: 'JAN 1', DE: '1. JAN.', NL: '1 JAN.', PL: '1 STY', RU: '1 ЯНВ.', UA: '1 СІЧ.' };
+    for (const [lang, s] of Object.entries(short)) expect(shortDate(jan1, lang).replace(/\u00a0/g, ' '), lang).toBe(s);
+    const long = { EN: '1 January', DE: '1. Januar', NL: '1 januari', PL: '1 stycznia', RU: '1 января', UA: '1 січня' };
+    for (const [lang, s] of Object.entries(long)) expect(longDate(jan1, lang).replace(/\u00a0/g, ' '), lang).toBe(s);
   });
   it('fills templates', () => {
     expect(fill('TOMORROW · {date}', { date: 'DEC 8' })).toBe('TOMORROW · DEC 8');

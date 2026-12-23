@@ -1,5 +1,5 @@
 Source: https://docs.google.com/spreadsheets/d/1qpxJhrKTPyaUyGmJRrwPQNbh4T8s7458HJCCi2QwiTo/gviz/tq?tqx=out:html&sheet=TW%20EUROPE
-Read via Chrome get_page_text on 2026-11-19 (table cells joined by spaces). Re-read 2026-11-26: only the day 3 Bonus Name changed; PLN column copied 2026-11-26 (Poland added).
+Read via Chrome get_page_text on 2026-11-19 (table cells joined by spaces). Re-read 2026-11-26: only the day 3 Bonus Name changed; PLN column copied 2026-11-26 (Poland added). Re-read 2026-12-23: days 27 December - 3 January added (the sheet no longer has the MDL column).
 Domain replaced: client sheet uses the old deposit domain; owner 2026-12-02: all deposit links on top-win.global.
 Columns: Date | Weekday | Bonus Name | Promo code name/link | Link | Bonus (EUR) | Min dep (EUR) | GBP | MDL | PLN
 ---
@@ -29,6 +29,14 @@ Columns: Date | Weekday | Bonus Name | Promo code name/link | Link | Bonus (EUR)
 24 December Thursday Bonus Day 24 Dec WONDER https://top-win.global/casino?modal=deposit&promocode=WONDER 84 FS min dep 30 bet 0.20 Yeti Quest 30 EUR 84 FS min dep 30 GBP 84 FS min dep 450 MDL 84 FS min dep 135 PLN
 25 December Friday Bonus Day 25 Dec JEWEL https://top-win.global/casino?modal=deposit&promocode=JEWEL 101 FS min dep 35 bet 0.20 Christmas Carol Megaways 35 EUR 101 FS min dep 35 GBP 101 FS min dep 500 MDL 101 FS min dep 155 PLN
 26 December Saturday Bonus Day 26 Dec FLAME https://top-win.global/casino?modal=deposit&promocode=FLAME 53% up to 500 EUR min dep 25 25 EUR 53% up to 500 GBP min dep 25 GBP 53% up to 9.500 MDL min dep 350 MDL 53% up to 2,200 PLN min dep 110 PLN
+27 December Sunday Bonus Day 27 Dec FIRE91 https://top-win.global/casino?modal=deposit&promocode=FIRE91 91 FS min dep 22 bet 0.10 25 Cookies: Hit the Bonus 22 EUR 81 FS min dep 22 GBP 81 FS min dep 100 PLN
+28 December Monday Bonus Day 28 Dec WIN28 https://top-win.global/casino?modal=deposit&promocode=WIN28 103 FS min dep 25 bet 0.10 Thunder Coins: Hold and Win 25 EUR 83 FS min dep 25 GBP 83 FS min dep 110 PLN
+29 December Tuesday Bonus Day 29 Dec GIFTS https://top-win.global/casino?modal=deposit&promocode=GIFTS 80% up to 450 EUR min dep 22 22 EUR 45% up to 450 GBP min dep 22 GBP 45% up to 2,000 PLN min dep 100 PLN
+30 December Wednesday Bonus Day 30 Dec XMAS77 https://top-win.global/casino?modal=deposit&promocode=XMAS77 77 FS min dep 25 bet 0.20 Sweet Bonanza Xmas 25 EUR 78 FS min dep 25 GBP 78 FS min dep 110 PLN
+31 December Thursday Bonus Day 31 Dec NY27 https://top-win.global/casino?modal=deposit&promocode=NY27 75% up to 550 EUR min dep 30 30 EUR 55% up to 550 GBP min dep 30 GBP 55% up to 2,500 PLN min dep 135 PLN
+1 January Friday Bonus Day 1 Jan BASSX https://top-win.global/casino?modal=deposit&promocode=BASSX 127 FS min dep 35 bet 0.10 Big Bass Christmas - Frozen Lake 35 EUR 99 FS min dep 35 GBP 99 FS min dep 155 PLN
+2 January Saturday Bonus Day 2 Jan SPARKS https://top-win.global/casino?modal=deposit&promocode=SPARKS 73% up to 650 EUR min dep 25 25 EUR 63% up to 650 GBP min dep 25 GBP 63% up to 2,900 PLN min dep 110 PLN
+3 January Sunday Bonus Day 3 Jan SWEETS https://top-win.global/casino?modal=deposit&promocode=SWEETS 62 FS min dep 25 bet 0.20 Sweet Bonanza Xmas 25 EUR 57 FS min dep 25 GBP 57 FS min dep 110 PLN
 ---
 Side table (min dep EUR/GBP -> MDL): 22->300, 25->350, 28->400, 30->450, 35->500
 Known gaps: day 21 MDL cell empty. (Day 3 Bonus Name corrected by the client, read 2026-11-26.)

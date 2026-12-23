@@ -4,7 +4,7 @@
     "brand": "Top Win",
     "login": "Log in",
     "register": "Register",
-    "campaign_dates": "1–26 December · 26 gifts",
+    "campaign_dates": "1 December – 3 January · 34 gifts",
     "campaign_title": "TOPWIN CHRISTMAS",
     "title_a": "TOPWIN",
     "title_b": "CHRISTMAS",
@@ -26,7 +26,7 @@
     "terms_conditions": "Terms & Conditions",
     "how_it_works": "How it works",
     "step1_title": "Visit every day",
-    "step1_body": "A new location unlocks each day, 1–26 December.",
+    "step1_body": "A new location unlocks each day, 1 December – 3 January.",
     "step2_title": "Open the gift",
     "step2_body": "Tap today’s glowing gift to reveal your bonus.",
     "step3_title": "Deposit & claim",
@@ -64,6 +64,14 @@
     "23": "Winter Theatre",
     "24": "Candy Palace",
     "25": "Star Gate",
-    "26": "Santa's Palace"
+    "26": "Santa's Palace",
+    "27": "Winter Lighthouse",
+    "28": "Gingerbread Street",
+    "29": "Moonlight Tower",
+    "30": "Gnome Cottage",
+    "31": "Santa's Bakery",
+    "32": "Ice Bridge",
+    "33": "Fairytale Village",
+    "34": "Flying Sleigh Station"
   }
 }

@@ -6,7 +6,7 @@ import dayLinks from '../data/links.json';
 export const CAMPAIGN = {
   year: 2026,
   month: 12, // December
-  days: 26, // 1-26 December
+  days: 34, // 1 December 2026 - 3 January 2027 (owner 2026-12-23; 26 before)
 };
 
 export const links = {

@@ -1302,6 +1302,416 @@
           "Volledige algemene voorwaarden"
         ]
       }
+    },
+    {
+      "day": 27,
+      "date": "2026-12-27",
+      "location": "Wintervuurtoren",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 91,
+        "text": "91 GRATIS SPINS"
+      },
+      "game": "25 Cookies: Hit the Bonus",
+      "minDeposit": {
+        "value": 22,
+        "currency": "EUR",
+        "text": "Minimale storting: 22 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 27 dec.",
+      "raw": {
+        "active": [
+          "DAG 27 · 27 DEC.",
+          "KERST-FREESPINS",
+          "91 GRATIS SPINS",
+          "in 25 Cookies: Hit the Bonus",
+          "Minimale storting: 22 EUR",
+          "Inzet per spin: 0,10 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 27 dec.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 27 · 27 DEC.",
+          "KERST-FREESPINS",
+          "91 GRATIS SPINS",
+          "in 25 Cookies: Hit the Bonus",
+          "Minimale storting: 22 EUR",
+          "Inzet per spin: 0,10 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 27 dec.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 27 · 27 DEC.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 27 DEC.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 27 DEC.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
+    },
+    {
+      "day": 28,
+      "date": "2026-12-28",
+      "location": "Peperkoekstraat",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 103,
+        "text": "103 GRATIS SPINS"
+      },
+      "game": "Thunder Coins: Hold and Win",
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Minimale storting: 25 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 28 dec.",
+      "raw": {
+        "active": [
+          "DAG 28 · 28 DEC.",
+          "KERST-FREESPINS",
+          "103 GRATIS SPINS",
+          "in Thunder Coins: Hold and Win",
+          "Minimale storting: 25 EUR",
+          "Inzet per spin: 0,10 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 28 dec.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 28 · 28 DEC.",
+          "KERST-FREESPINS",
+          "103 GRATIS SPINS",
+          "in Thunder Coins: Hold and Win",
+          "Minimale storting: 25 EUR",
+          "Inzet per spin: 0,10 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 28 dec.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 28 · 28 DEC.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 28 DEC.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 28 DEC.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
+    },
+    {
+      "day": 29,
+      "date": "2026-12-29",
+      "location": "Maanlichttoren",
+      "type": "bonus",
+      "amount": {
+        "percent": 80,
+        "max": 450,
+        "currency": "EUR",
+        "text": "80% TOT 450 EUR"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 22,
+        "currency": "EUR",
+        "text": "Minimale storting: 22 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 29 dec.",
+      "raw": {
+        "active": [
+          "DAG 29 · 29 DEC.",
+          "KERSTBONUS",
+          "80% TOT 450 EUR",
+          "Minimale storting: 22 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 29 dec.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 29 · 29 DEC.",
+          "KERSTBONUS",
+          "80% TOT 450 EUR",
+          "Minimale storting: 22 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 29 dec.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 29 · 29 DEC.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 29 DEC.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 29 DEC.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
+    },
+    {
+      "day": 30,
+      "date": "2026-12-30",
+      "location": "Kabouterhuisje",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 77,
+        "text": "77 GRATIS SPINS"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Minimale storting: 25 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 30 dec.",
+      "raw": {
+        "active": [
+          "DAG 30 · 30 DEC.",
+          "KERST-FREESPINS",
+          "77 GRATIS SPINS",
+          "in Sweet Bonanza Xmas",
+          "Minimale storting: 25 EUR",
+          "Inzet per spin: 0,20 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 30 dec.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 30 · 30 DEC.",
+          "KERST-FREESPINS",
+          "77 GRATIS SPINS",
+          "in Sweet Bonanza Xmas",
+          "Minimale storting: 25 EUR",
+          "Inzet per spin: 0,20 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 30 dec.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 30 · 30 DEC.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 30 DEC.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 30 DEC.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
+    },
+    {
+      "day": 31,
+      "date": "2026-12-31",
+      "location": "Kerstmans Bakkerij",
+      "type": "bonus",
+      "amount": {
+        "percent": 75,
+        "max": 550,
+        "currency": "EUR",
+        "text": "75% TOT 550 EUR"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 30,
+        "currency": "EUR",
+        "text": "Minimale storting: 30 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 31 dec.",
+      "raw": {
+        "active": [
+          "DAG 31 · 31 DEC.",
+          "KERSTBONUS",
+          "75% TOT 550 EUR",
+          "Minimale storting: 30 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 31 dec.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 31 · 31 DEC.",
+          "KERSTBONUS",
+          "75% TOT 550 EUR",
+          "Minimale storting: 30 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 31 dec.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 31 · 31 DEC.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 31 DEC.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 31 DEC.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
+    },
+    {
+      "day": 32,
+      "date": "2027-01-01",
+      "location": "IJsbrug",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 127,
+        "text": "127 GRATIS SPINS"
+      },
+      "game": "Big Bass Christmas - Frozen Lake",
+      "minDeposit": {
+        "value": 35,
+        "currency": "EUR",
+        "text": "Minimale storting: 35 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 1 jan.",
+      "raw": {
+        "active": [
+          "DAG 32 · 1 JAN.",
+          "KERST-FREESPINS",
+          "127 GRATIS SPINS",
+          "in Big Bass Christmas - Frozen Lake",
+          "Minimale storting: 35 EUR",
+          "Inzet per spin: 0,10 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 1 jan.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 32 · 1 JAN.",
+          "KERST-FREESPINS",
+          "127 GRATIS SPINS",
+          "in Big Bass Christmas - Frozen Lake",
+          "Minimale storting: 35 EUR",
+          "Inzet per spin: 0,10 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 1 jan.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 32 · 1 JAN.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 1 JAN.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 1 JAN.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
+    },
+    {
+      "day": 33,
+      "date": "2027-01-02",
+      "location": "Sprookjesdorp",
+      "type": "bonus",
+      "amount": {
+        "percent": 73,
+        "max": 650,
+        "currency": "EUR",
+        "text": "73% TOT 650 EUR"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Minimale storting: 25 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 2 jan.",
+      "raw": {
+        "active": [
+          "DAG 33 · 2 JAN.",
+          "KERSTBONUS",
+          "73% TOT 650 EUR",
+          "Minimale storting: 25 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 2 jan.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 33 · 2 JAN.",
+          "KERSTBONUS",
+          "73% TOT 650 EUR",
+          "Minimale storting: 25 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 2 jan.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 33 · 2 JAN.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 2 JAN.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 2 JAN.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
+    },
+    {
+      "day": 34,
+      "date": "2027-01-03",
+      "location": "Vliegende-Sleeënstation",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 62,
+        "text": "62 GRATIS SPINS"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Minimale storting: 25 EUR"
+      },
+      "wagering": "Inzetvereiste: x20",
+      "validUntil": "Geldig tot: 23:59, 3 jan.",
+      "raw": {
+        "active": [
+          "DAG 34 · 3 JAN.",
+          "KERST-FREESPINS",
+          "62 GRATIS SPINS",
+          "in Sweet Bonanza Xmas",
+          "Minimale storting: 25 EUR",
+          "Inzet per spin: 0,20 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 3 jan.",
+          "STORTEN & CLAIMEN",
+          "Volledige algemene voorwaarden"
+        ],
+        "expired": [
+          "DAG 34 · 3 JAN.",
+          "KERST-FREESPINS",
+          "62 GRATIS SPINS",
+          "in Sweet Bonanza Xmas",
+          "Minimale storting: 25 EUR",
+          "Inzet per spin: 0,20 EUR",
+          "Inzetvereiste: x20",
+          "Geldig tot: 23:59, 3 jan.",
+          "Cadeau verlopen",
+          "Volledige algemene voorwaarden"
+        ],
+        "locked": [
+          "DAG 34 · 3 JAN.",
+          "VERRASSINGSCADEAU",
+          "Beschikbaar vanaf: 3 JAN.",
+          "Kom morgen terug om dit cadeau te ontgrendelen",
+          "Vergrendeld · 3 JAN.",
+          "Volledige algemene voorwaarden"
+        ]
+      }
     }
   ]
 }
