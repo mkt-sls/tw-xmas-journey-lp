@@ -24,7 +24,8 @@ describe('unlockDecision', () => {
   it('plays only inside the campaign', () => {
     expect(unlockDecision(-3, 0)).toEqual({ play: false, store: true }); // before
     expect(unlockDecision(0, 1)).toEqual({ play: true, store: true }); // first day
-    expect(unlockDecision(26, 27)).toEqual({ play: false, store: true }); // after
+    expect(unlockDecision(26, 27)).toEqual({ play: true, store: true }); // 27 December (extended 2026-12-23)
+    expect(unlockDecision(34, 35)).toEqual({ play: false, store: true }); // after
   });
 });
 

@@ -1302,6 +1302,416 @@
           "Vollständige Teilnahmebedingungen"
         ]
       }
+    },
+    {
+      "day": 27,
+      "date": "2026-12-27",
+      "location": "Winterleuchtturm",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 91,
+        "text": "91 FREISPIELE"
+      },
+      "game": "25 Cookies: Hit the Bonus",
+      "minDeposit": {
+        "value": 22,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 22 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 27. Dez.",
+      "raw": {
+        "active": [
+          "TAG 27 · 27 DEZ.",
+          "WEIHNACHTS-FREISPIELE",
+          "91 FREISPIELE",
+          "in 25 Cookies: Hit the Bonus",
+          "Mindesteinzahlung: 22 EUR",
+          "Einsatz pro Freispiel: 0,10 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 27. Dez.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 27 · 27 DEZ.",
+          "WEIHNACHTS-FREISPIELE",
+          "91 FREISPIELE",
+          "in 25 Cookies: Hit the Bonus",
+          "Mindesteinzahlung: 22 EUR",
+          "Einsatz pro Freispiel: 0,10 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 27. Dez.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 27 · 27 DEZ.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 27 DEZ.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 27 DEZ.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
+    },
+    {
+      "day": 28,
+      "date": "2026-12-28",
+      "location": "Lebkuchenstraße",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 103,
+        "text": "103 FREISPIELE"
+      },
+      "game": "Thunder Coins: Hold and Win",
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 25 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 28. Dez.",
+      "raw": {
+        "active": [
+          "TAG 28 · 28 DEZ.",
+          "WEIHNACHTS-FREISPIELE",
+          "103 FREISPIELE",
+          "in Thunder Coins: Hold and Win",
+          "Mindesteinzahlung: 25 EUR",
+          "Einsatz pro Freispiel: 0,10 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 28. Dez.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 28 · 28 DEZ.",
+          "WEIHNACHTS-FREISPIELE",
+          "103 FREISPIELE",
+          "in Thunder Coins: Hold and Win",
+          "Mindesteinzahlung: 25 EUR",
+          "Einsatz pro Freispiel: 0,10 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 28. Dez.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 28 · 28 DEZ.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 28 DEZ.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 28 DEZ.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
+    },
+    {
+      "day": 29,
+      "date": "2026-12-29",
+      "location": "Mondscheinturm",
+      "type": "bonus",
+      "amount": {
+        "percent": 80,
+        "max": 450,
+        "currency": "EUR",
+        "text": "80% BIS ZU 450 EUR"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 22,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 22 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 29. Dez.",
+      "raw": {
+        "active": [
+          "TAG 29 · 29 DEZ.",
+          "WEIHNACHTSBONUS",
+          "80% BIS ZU 450 EUR",
+          "Mindesteinzahlung: 22 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 29. Dez.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 29 · 29 DEZ.",
+          "WEIHNACHTSBONUS",
+          "80% BIS ZU 450 EUR",
+          "Mindesteinzahlung: 22 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 29. Dez.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 29 · 29 DEZ.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 29 DEZ.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 29 DEZ.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
+    },
+    {
+      "day": 30,
+      "date": "2026-12-30",
+      "location": "Wichtelhäuschen",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 77,
+        "text": "77 FREISPIELE"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 25 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 30. Dez.",
+      "raw": {
+        "active": [
+          "TAG 30 · 30 DEZ.",
+          "WEIHNACHTS-FREISPIELE",
+          "77 FREISPIELE",
+          "in Sweet Bonanza Xmas",
+          "Mindesteinzahlung: 25 EUR",
+          "Einsatz pro Freispiel: 0,20 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 30. Dez.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 30 · 30 DEZ.",
+          "WEIHNACHTS-FREISPIELE",
+          "77 FREISPIELE",
+          "in Sweet Bonanza Xmas",
+          "Mindesteinzahlung: 25 EUR",
+          "Einsatz pro Freispiel: 0,20 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 30. Dez.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 30 · 30 DEZ.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 30 DEZ.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 30 DEZ.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
+    },
+    {
+      "day": 31,
+      "date": "2026-12-31",
+      "location": "Weihnachtsmanns Bäckerei",
+      "type": "bonus",
+      "amount": {
+        "percent": 75,
+        "max": 550,
+        "currency": "EUR",
+        "text": "75% BIS ZU 550 EUR"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 30,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 30 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 31. Dez.",
+      "raw": {
+        "active": [
+          "TAG 31 · 31 DEZ.",
+          "WEIHNACHTSBONUS",
+          "75% BIS ZU 550 EUR",
+          "Mindesteinzahlung: 30 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 31. Dez.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 31 · 31 DEZ.",
+          "WEIHNACHTSBONUS",
+          "75% BIS ZU 550 EUR",
+          "Mindesteinzahlung: 30 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 31. Dez.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 31 · 31 DEZ.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 31 DEZ.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 31 DEZ.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
+    },
+    {
+      "day": 32,
+      "date": "2027-01-01",
+      "location": "Eisbrücke",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 127,
+        "text": "127 FREISPIELE"
+      },
+      "game": "Big Bass Christmas - Frozen Lake",
+      "minDeposit": {
+        "value": 35,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 35 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 1. Jan.",
+      "raw": {
+        "active": [
+          "TAG 32 · 1 JAN.",
+          "WEIHNACHTS-FREISPIELE",
+          "127 FREISPIELE",
+          "in Big Bass Christmas - Frozen Lake",
+          "Mindesteinzahlung: 35 EUR",
+          "Einsatz pro Freispiel: 0,10 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 1. Jan.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 32 · 1 JAN.",
+          "WEIHNACHTS-FREISPIELE",
+          "127 FREISPIELE",
+          "in Big Bass Christmas - Frozen Lake",
+          "Mindesteinzahlung: 35 EUR",
+          "Einsatz pro Freispiel: 0,10 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 1. Jan.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 32 · 1 JAN.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 1 JAN.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 1 JAN.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
+    },
+    {
+      "day": 33,
+      "date": "2027-01-02",
+      "location": "Märchendorf",
+      "type": "bonus",
+      "amount": {
+        "percent": 73,
+        "max": 650,
+        "currency": "EUR",
+        "text": "73% BIS ZU 650 EUR"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 25 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 2. Jan.",
+      "raw": {
+        "active": [
+          "TAG 33 · 2 JAN.",
+          "WEIHNACHTSBONUS",
+          "73% BIS ZU 650 EUR",
+          "Mindesteinzahlung: 25 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 2. Jan.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 33 · 2 JAN.",
+          "WEIHNACHTSBONUS",
+          "73% BIS ZU 650 EUR",
+          "Mindesteinzahlung: 25 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 2. Jan.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 33 · 2 JAN.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 2 JAN.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 2 JAN.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
+    },
+    {
+      "day": 34,
+      "date": "2027-01-03",
+      "location": "Flugschlittenstation",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 62,
+        "text": "62 FREISPIELE"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 25,
+        "currency": "EUR",
+        "text": "Mindesteinzahlung: 25 EUR"
+      },
+      "wagering": "Umsatzanforderung: x20",
+      "validUntil": "Gültig bis: 23:59, 3. Jan.",
+      "raw": {
+        "active": [
+          "TAG 34 · 3 JAN.",
+          "WEIHNACHTS-FREISPIELE",
+          "62 FREISPIELE",
+          "in Sweet Bonanza Xmas",
+          "Mindesteinzahlung: 25 EUR",
+          "Einsatz pro Freispiel: 0,20 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 3. Jan.",
+          "EINZAHLEN & SICHERN",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "expired": [
+          "TAG 34 · 3 JAN.",
+          "WEIHNACHTS-FREISPIELE",
+          "62 FREISPIELE",
+          "in Sweet Bonanza Xmas",
+          "Mindesteinzahlung: 25 EUR",
+          "Einsatz pro Freispiel: 0,20 EUR",
+          "Umsatzanforderung: x20",
+          "Gültig bis: 23:59, 3. Jan.",
+          "Geschenk abgelaufen",
+          "Vollständige Teilnahmebedingungen"
+        ],
+        "locked": [
+          "TAG 34 · 3 JAN.",
+          "ÜBERRASCHUNGSGESCHENK",
+          "Verfügbar ab: 3 JAN.",
+          "Komm morgen wieder und schalte dieses Geschenk frei",
+          "Gesperrt · 3 JAN.",
+          "Vollständige Teilnahmebedingungen"
+        ]
+      }
     }
   ]
 }

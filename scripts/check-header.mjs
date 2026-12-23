@@ -1,7 +1,7 @@
 // Numeric check of the MOBILE header and the today label (Step 6).
 //
 //   node scripts/check-header.mjs                      header: every market x widths 320/360/375/390/414/430
-//   node scripts/check-header.mjs --labels             also: today label on every day 1-26 (margin, clipping, overlaps)
+//   node scripts/check-header.mjs --labels             also: today label on every day 1-34 (margin, clipping, overlaps)
 //   node scripts/check-header.mjs --shots <outDir>     also: screenshots (header crops, mobile 390, desktop 1920; ?date=2026-12-07)
 //   node scripts/check-header.mjs --resize            ONLY the resize test (see below); --days=5,16,17 to narrow it
 //   --widths=320,360  --markets=DE,NL  to narrow the run
@@ -18,7 +18,7 @@
 // - no .btn-outline / .btn-register in the header; logo and selector inside the viewport with >= 8px to each edge and inside the header side padding;
 // - >= 8px between logo and selector; selector >= 31px high, 44x44 tap area; logo centre = header centre within 0.5px on every width;
 //   no horizontal page scroll.
-// LABELS (--labels): the label of today's gift (.label--active) for each day 1-26 and, on top of the header rules, every label:
+// LABELS (--labels): the label of today's gift (.label--active) for each day 1-34 and, on top of the header rules, every label:
 // - label box >= 8px from both screen edges and the "open gift" button text not clipped and inside its label;
 // - the active label does not overlap its own gift, the TODAY pill or the other labels.
 // TITLE (--title): pixel check of the orange title part at 1024/1366/1920 (RO "CRĂCIUN" has the accent above the cap height): the lowest and highest
@@ -257,8 +257,8 @@ async function main() {
     }
     if (LABELS && !RESIZE) {
       for (const market of MARKETS) {
-        for (let day = 1; day <= 26; day++) {
-          const date = `2026-12-${String(day).padStart(2, '0')}`;
+        for (let day = 1; day <= 34; day++) {
+          const date = new Date(Date.UTC(2026, 11, day)).toISOString().slice(0, 10);
           for (const w of WIDTHS) {
             await openFresh(page, `${base}/?date=${date}&market=${market}`, w, 844);
             const m = await page.evaluate(measureLabels);
@@ -276,13 +276,13 @@ async function main() {
       }
     }
     if (RESIZE) {
-      const days = DAYS.length ? DAYS : Array.from({ length: 26 }, (_, i) => i + 1);
+      const days = DAYS.length ? DAYS : Array.from({ length: 34 }, (_, i) => i + 1);
       const key = (a) => (a ? { lines: a.btn?.lines, btn: a.btn, box: a.box } : null);
       const near = (a, b) => ['left', 'right', 'top', 'bottom'].every((k) => Math.abs(a[k] - b[k]) <= 1);
       for (const market of MARKETS) {
         let diffs = 0;
         for (const day of days) {
-          const url = `${base}/?date=2026-12-${String(day).padStart(2, '0')}&market=${market}`;
+          const url = `${base}/?date=${new Date(Date.UTC(2026, 11, day)).toISOString().slice(0, 10)}&market=${market}`;
           // fresh results first (one load per width), then one load at 430 that is shrunk step by step
           const fresh = {};
           for (const w of RESIZE_WIDTHS) {

@@ -1302,6 +1302,406 @@
           "Full terms & conditions"
         ]
       }
+    },
+    {
+      "day": 27,
+      "date": "2026-12-27",
+      "location": "Winter Lighthouse",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 81,
+        "text": "81 FREE SPINS"
+      },
+      "game": "25 Cookies: Hit the Bonus",
+      "minDeposit": {
+        "value": 22,
+        "currency": "GBP",
+        "text": "Min. deposit: 22 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 27 Dec",
+      "raw": {
+        "active": [
+          "DAY 27 · 27 DEC",
+          "CHRISTMAS FREE SPINS",
+          "81 FREE SPINS",
+          "on 25 Cookies: Hit the Bonus",
+          "Min. deposit: 22 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 27 Dec",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 27 · 27 DEC",
+          "CHRISTMAS FREE SPINS",
+          "81 FREE SPINS",
+          "on 25 Cookies: Hit the Bonus",
+          "Min. deposit: 22 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 27 Dec",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 27 · 27 DEC",
+          "SURPRISE GIFT",
+          "Opens: 27 DEC",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 27 DEC",
+          "Full terms & conditions"
+        ]
+      }
+    },
+    {
+      "day": 28,
+      "date": "2026-12-28",
+      "location": "Gingerbread Street",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 83,
+        "text": "83 FREE SPINS"
+      },
+      "game": "Thunder Coins: Hold and Win",
+      "minDeposit": {
+        "value": 25,
+        "currency": "GBP",
+        "text": "Min. deposit: 25 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 28 Dec",
+      "raw": {
+        "active": [
+          "DAY 28 · 28 DEC",
+          "CHRISTMAS FREE SPINS",
+          "83 FREE SPINS",
+          "on Thunder Coins: Hold and Win",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 28 Dec",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 28 · 28 DEC",
+          "CHRISTMAS FREE SPINS",
+          "83 FREE SPINS",
+          "on Thunder Coins: Hold and Win",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 28 Dec",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 28 · 28 DEC",
+          "SURPRISE GIFT",
+          "Opens: 28 DEC",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 28 DEC",
+          "Full terms & conditions"
+        ]
+      }
+    },
+    {
+      "day": 29,
+      "date": "2026-12-29",
+      "location": "Moonlight Tower",
+      "type": "bonus",
+      "amount": {
+        "percent": 45,
+        "max": 450,
+        "currency": "GBP",
+        "text": "45% UP TO 450 GBP"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 22,
+        "currency": "GBP",
+        "text": "Min. deposit: 22 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 29 Dec",
+      "raw": {
+        "active": [
+          "DAY 29 · 29 DEC",
+          "CHRISTMAS BONUS",
+          "45% UP TO 450 GBP",
+          "Min. deposit: 22 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 29 Dec",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 29 · 29 DEC",
+          "CHRISTMAS BONUS",
+          "45% UP TO 450 GBP",
+          "Min. deposit: 22 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 29 Dec",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 29 · 29 DEC",
+          "SURPRISE GIFT",
+          "Opens: 29 DEC",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 29 DEC",
+          "Full terms & conditions"
+        ]
+      }
+    },
+    {
+      "day": 30,
+      "date": "2026-12-30",
+      "location": "Gnome Cottage",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 78,
+        "text": "78 FREE SPINS"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 25,
+        "currency": "GBP",
+        "text": "Min. deposit: 25 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 30 Dec",
+      "raw": {
+        "active": [
+          "DAY 30 · 30 DEC",
+          "CHRISTMAS FREE SPINS",
+          "78 FREE SPINS",
+          "on Sweet Bonanza Xmas",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 30 Dec",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 30 · 30 DEC",
+          "CHRISTMAS FREE SPINS",
+          "78 FREE SPINS",
+          "on Sweet Bonanza Xmas",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 30 Dec",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 30 · 30 DEC",
+          "SURPRISE GIFT",
+          "Opens: 30 DEC",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 30 DEC",
+          "Full terms & conditions"
+        ]
+      }
+    },
+    {
+      "day": 31,
+      "date": "2026-12-31",
+      "location": "Santa's Bakery",
+      "type": "bonus",
+      "amount": {
+        "percent": 55,
+        "max": 550,
+        "currency": "GBP",
+        "text": "55% UP TO 550 GBP"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 30,
+        "currency": "GBP",
+        "text": "Min. deposit: 30 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 31 Dec",
+      "raw": {
+        "active": [
+          "DAY 31 · 31 DEC",
+          "CHRISTMAS BONUS",
+          "55% UP TO 550 GBP",
+          "Min. deposit: 30 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 31 Dec",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 31 · 31 DEC",
+          "CHRISTMAS BONUS",
+          "55% UP TO 550 GBP",
+          "Min. deposit: 30 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 31 Dec",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 31 · 31 DEC",
+          "SURPRISE GIFT",
+          "Opens: 31 DEC",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 31 DEC",
+          "Full terms & conditions"
+        ]
+      }
+    },
+    {
+      "day": 32,
+      "date": "2027-01-01",
+      "location": "Ice Bridge",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 99,
+        "text": "99 FREE SPINS"
+      },
+      "game": "Big Bass Christmas - Frozen Lake",
+      "minDeposit": {
+        "value": 35,
+        "currency": "GBP",
+        "text": "Min. deposit: 35 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 1 Jan",
+      "raw": {
+        "active": [
+          "DAY 32 · 1 JAN",
+          "CHRISTMAS FREE SPINS",
+          "99 FREE SPINS",
+          "on Big Bass Christmas - Frozen Lake",
+          "Min. deposit: 35 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 1 Jan",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 32 · 1 JAN",
+          "CHRISTMAS FREE SPINS",
+          "99 FREE SPINS",
+          "on Big Bass Christmas - Frozen Lake",
+          "Min. deposit: 35 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 1 Jan",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 32 · 1 JAN",
+          "SURPRISE GIFT",
+          "Opens: 1 JAN",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 1 JAN",
+          "Full terms & conditions"
+        ]
+      }
+    },
+    {
+      "day": 33,
+      "date": "2027-01-02",
+      "location": "Fairytale Village",
+      "type": "bonus",
+      "amount": {
+        "percent": 63,
+        "max": 650,
+        "currency": "GBP",
+        "text": "63% UP TO 650 GBP"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 25,
+        "currency": "GBP",
+        "text": "Min. deposit: 25 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 2 Jan",
+      "raw": {
+        "active": [
+          "DAY 33 · 2 JAN",
+          "CHRISTMAS BONUS",
+          "63% UP TO 650 GBP",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 2 Jan",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 33 · 2 JAN",
+          "CHRISTMAS BONUS",
+          "63% UP TO 650 GBP",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 2 Jan",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 33 · 2 JAN",
+          "SURPRISE GIFT",
+          "Opens: 2 JAN",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 2 JAN",
+          "Full terms & conditions"
+        ]
+      }
+    },
+    {
+      "day": 34,
+      "date": "2027-01-03",
+      "location": "Flying Sleigh Station",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 57,
+        "text": "57 FREE SPINS"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 25,
+        "currency": "GBP",
+        "text": "Min. deposit: 25 GBP"
+      },
+      "wagering": "Wagering: x20",
+      "validUntil": "Valid until: 23:59, 3 Jan",
+      "raw": {
+        "active": [
+          "DAY 34 · 3 JAN",
+          "CHRISTMAS FREE SPINS",
+          "57 FREE SPINS",
+          "on Sweet Bonanza Xmas",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 3 Jan",
+          "DEPOSIT & CLAIM",
+          "Full terms & conditions"
+        ],
+        "expired": [
+          "DAY 34 · 3 JAN",
+          "CHRISTMAS FREE SPINS",
+          "57 FREE SPINS",
+          "on Sweet Bonanza Xmas",
+          "Min. deposit: 25 GBP",
+          "Wagering: x20",
+          "Valid until: 23:59, 3 Jan",
+          "Gift expired",
+          "Full terms & conditions"
+        ],
+        "locked": [
+          "DAY 34 · 3 JAN",
+          "SURPRISE GIFT",
+          "Opens: 3 JAN",
+          "Come back tomorrow to unlock this gift",
+          "Locked · 3 JAN",
+          "Full terms & conditions"
+        ]
+      }
     }
   ]
 }

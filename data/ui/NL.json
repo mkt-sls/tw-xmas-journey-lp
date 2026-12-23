@@ -4,7 +4,7 @@
     "brand": "Top Win",
     "login": "Inloggen",
     "register": "Registreren",
-    "campaign_dates": "1–26 december · 26 cadeaus",
+    "campaign_dates": "1 december – 3 januari · 34 cadeaus",
     "campaign_title": "TOPWIN KERST",
     "title_a": "TOPWIN",
     "title_b": "KERST",
@@ -26,7 +26,7 @@
     "terms_conditions": "Algemene voorwaarden",
     "how_it_works": "Zo werkt het",
     "step1_title": "Kom elke dag terug",
-    "step1_body": "Van 1 t/m 26 december wordt elke dag een nieuwe locatie ontgrendeld.",
+    "step1_body": "Van 1 december t/m 3 januari wordt elke dag een nieuwe locatie ontgrendeld.",
     "step2_title": "Open het cadeau",
     "step2_body": "Tik op het oplichtende cadeau van vandaag om je bonus te onthullen.",
     "step3_title": "Storten & claimen",
@@ -64,6 +64,14 @@
     "23": "Wintertheater",
     "24": "Snoeppaleis",
     "25": "Sterrenpoort",
-    "26": "Paleis van de Kerstman"
+    "26": "Paleis van de Kerstman",
+    "27": "Wintervuurtoren",
+    "28": "Peperkoekstraat",
+    "29": "Maanlichttoren",
+    "30": "Kabouterhuisje",
+    "31": "Kerstmans Bakkerij",
+    "32": "IJsbrug",
+    "33": "Sprookjesdorp",
+    "34": "Vliegende-Sleeënstation"
   }
 }

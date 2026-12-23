@@ -4,10 +4,10 @@ import markets from '../data/markets.json';
 import { CAMPAIGN, depositLinkFor, linkFor, links as cfgLinks } from './config.js';
 
 describe('per-day deposit links', () => {
-  it('has 26 days in order with December 2026 dates', () => {
-    expect(links).toHaveLength(26);
-    expect(links.map((l) => l.day)).toEqual(Array.from({ length: 26 }, (_, i) => i + 1));
-    links.forEach((l) => expect(l.date).toBe(`2026-12-${String(l.day).padStart(2, '0')}`));
+  it('has one link per campaign day, in order, 1 December 2026 - 3 January 2027', () => {
+    expect(links).toHaveLength(CAMPAIGN.days);
+    expect(links.map((l) => l.day)).toEqual(Array.from({ length: CAMPAIGN.days }, (_, i) => i + 1));
+    links.forEach((l) => expect(l.date).toBe(new Date(Date.UTC(2026, 11, l.day)).toISOString().slice(0, 10)));
   });
   it('every link is on top-win.global (the only deposit host) and its promocode param equals the day promo code', () => {
     for (const l of links) {
@@ -21,8 +21,8 @@ describe('per-day deposit links', () => {
     }
   });
   it('promo codes and links are unique, no placeholder left', () => {
-    expect(new Set(links.map((l) => l.promo)).size).toBe(26);
-    expect(new Set(links.map((l) => l.deposit)).size).toBe(26);
+    expect(new Set(links.map((l) => l.promo)).size).toBe(CAMPAIGN.days);
+    expect(new Set(links.map((l) => l.deposit)).size).toBe(CAMPAIGN.days);
     expect(links.some((l) => l.promo === 'TBD')).toBe(false);
   });
   it('depositLinkFor returns the same day link for every market', () => {

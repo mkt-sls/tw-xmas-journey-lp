@@ -18,6 +18,15 @@ For the next session. What is live, how the page behaves, what the owner decided
 - Live page code = the merge `5375c29` (tw-en-label, 2026-12-02) plus the docs commit after it; the earlier merges of that day are listed in the 2026-12-02 section below. Check a deploy by grepping the live bundle for a new string.
 - Markets on: DE, NL, EN_GBP, PL, RU, UA. Off: RO_MDL.
 
+## Extended to 3 January (owner 2026-12-23)
+- The campaign has 34 days: 27 December - 3 January added (`CAMPAIGN.days` in `src/config.js`). Offers of days 1-26 are unchanged. Same extension as Jackpot `c3c9c9e`. Statements below about "26 days" describe the state before this change.
+- Source: texts sheet, rows 28-35 of tabs DE, NL, EN, PL and place names in UI ELEMENT rows 53-60 (the names repeat earlier days). RU / UA are built from tab DE. RO_MDL (off) stays at 26 days: extend it before turning it on.
+- The client wrote the new rows in another layout ("Minimum deposit", "STORT & CLAIM", free spins under "CHRISTMAS BONUS"). `normaliseExtraDays()` in `scripts/import-sheet.mjs` puts them in the wording of days 1-26. The row "bet per free spin" (only in DE / NL, so also RU / UA) is kept.
+- Header pill "1 December – 3 January · 34 gifts" and step 1 of "How it works" are our wording in every language (the sheet still says 1-26).
+- Links and promo codes of days 27-34: tab TW EUROPE, read 2026-12-23, saved in `data/source/links-sheet.txt`. The host is rewritten to `top-win.global` like on days 1-26.
+- **To confirm with the client, numbers:** all eight new offers differ between EUR (DE / NL) and EN / PL, e.g. 29 December 80% vs 45%. Both client sheets (texts and TW EUROPE) say the same, so the page shows each currency as it is. The EN / PL offers equal those of days 21, 2, 11, 12, 4, 23, 18, 20.
+- The link preview image was made again (1 December – 3 January, 34 gifts). The zip for IT was rebuilt on 2026-12-23.
+
 ## How the page behaves (owner decisions, with the code that does it)
 - **Moldova (RO_MDL) is off** (owner 2026-11-26). `"enabled": false` in `data/markets.json`: not in the selector; `?market=RO_MDL`, a saved RO_MDL choice and a Romanian browser all get EN_GBP (`src/market.js`). Not in the build: the plugin in `vite.config.js` drops the market entry, its browser-map languages and its flag; the glob list in `src/i18n.js` excludes `data/cards/RO_MDL.json` and `data/ui/RO_MD.json`. Its data stays in the repo and the import scripts and tests still cover it. To turn it back on: remove `"enabled": false` and the two `!` patterns in `src/i18n.js`, update `src/market.test.js` and the `ro-MD` row in `src/date.test.js`. The locale tables in `src/i18n.js` / `src/market.js` still name `ro-MD` (generic language tables, like TR or IT).
 - **Header**: logo + market selector only, like Jackpot. No LOG IN, no REGISTER. Logo centred on every layout, links to https://top-win.global in the same tab (owner 2026-12-02) (`links.logo` in `src/config.js`; where it lands per country is not our task). Selector button at 80% size, tap area 44 px. Styled scrollbars, page scrollbar 8 px. The ui strings `login` / `register` stay in `data/ui` but are not rendered.

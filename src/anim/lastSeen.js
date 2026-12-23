@@ -1,4 +1,6 @@
 // "New day unlock" bookkeeping: localStorage key tw-cj:lastSeenDay holds the campaign day number last shown.
+import { CAMPAIGN } from '../config.js';
+
 export const LAST_SEEN_KEY = 'tw-cj:lastSeenDay';
 
 /**
@@ -9,7 +11,7 @@ export const LAST_SEEN_KEY = 'tw-cj:lastSeenDay';
  * `store` is true whenever the stored value should be replaced by today.
  * @returns {{ play: boolean, store: boolean }}
  */
-export function unlockDecision(lastSeen, today, days = 26) {
+export function unlockDecision(lastSeen, today, days = CAMPAIGN.days) {
   if (!Number.isInteger(lastSeen)) return { play: false, store: true };
   if (lastSeen === today) return { play: false, store: false };
   const inCampaign = today >= 1 && today <= days;
@@ -34,7 +36,7 @@ function defaultStorage() {
  * Reads the stored day, stores today when needed and tells whether to play.
  * Storage that throws (private mode, blocked) behaves like a first visit every time: no animation.
  */
-export function checkNewDay(today, storage = defaultStorage(), days = 26) {
+export function checkNewDay(today, storage = defaultStorage(), days = CAMPAIGN.days) {
   let last = null;
   try {
     last = parse(storage?.getItem(LAST_SEEN_KEY));

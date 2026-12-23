@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads data/source/links-sheet.txt (dump of tab "TW EUROPE" of the client links sheet; tab "JP" is Jackpot, never use it)
 // and writes:
-//   data/links.json              26 days: { day, date, promo, deposit }  (one deposit link per day, same for every market)
+//   data/links.json              34 days: { day, date, promo, deposit }  (one deposit link per day, same for every market)
 //   data/source/links-diff.md    page amounts / minimum deposits vs the links sheet, all 4 markets
 //   data/ISSUES.md               plain-English list for the client (sheet findings from import-sheet.mjs + links findings)
 // Run after import-sheet.mjs: node scripts/import-links.mjs
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'data');
-const DAYS = 26;
+const DAYS = 34; // 1 December 2026 - 3 January 2027
 const DOMAIN = 'top-win.global';
 // The client sheet still has the old deposit domain; owner 2026-12-02: all deposit links on top-win.global.
 // The old host is built from parts, so the old name never appears literally in the repo.
@@ -20,7 +20,7 @@ const OLD_HOST = ['tw-d', 'e.ic', 'u'].join('');
 const LINKS_SHEET = '1qpxJhrKTPyaUyGmJRrwPQNbh4T8s7458HJCCi2QwiTo';
 
 const raw = fs.readFileSync(path.join(dataDir, 'source', 'links-sheet.txt'), 'utf8').split(/\r?\n/);
-const rowLines = raw.filter((l) => /^\d+ December /.test(l));
+const rowLines = raw.filter((l) => /^\d+ (December|January) /.test(l));
 if (rowLines.length !== DAYS) throw new Error(`Expected ${DAYS} day rows, found ${rowLines.length}`);
 
 const markets = JSON.parse(fs.readFileSync(path.join(dataDir, 'markets.json'), 'utf8'));
@@ -45,9 +45,12 @@ function parseBlock(text, cur) {
 const links = [];
 const sheetRows = [];
 for (const line of rowLines) {
-  const m = line.match(/^(\d+) December (\w+) (.+?) ([A-Z0-9]+) (https:\/\/\S+) (.*)$/);
+  const m = line.match(/^(\d+) (December|January) (\w+) (.+?) ([A-Z0-9]+) (https:\/\/\S+) (.*)$/);
   if (!m) throw new Error('Cannot parse links row: ' + line);
-  const [, dayStr, , name, code, sheetUrl, rest] = m;  const day = Number(dayStr);
+  const [, dayStr, month, , name, code, sheetUrl, rest] = m;
+  const dom = Number(dayStr); // day of the month
+  const mon = month.slice(0, 3);
+  const day = month === 'January' ? 31 + dom : dom; // campaign day
   const parsed = new URL(sheetUrl);
   if (parsed.hostname === OLD_HOST) parsed.hostname = DOMAIN;
   const url = parsed.toString();
@@ -55,10 +58,9 @@ for (const line of rowLines) {
   if (u.hostname !== DOMAIN) throw new Error(`Day ${day}: link is not on ${DOMAIN}: ${url}`);
   if (u.searchParams.get('promocode') !== code) throw new Error(`Day ${day}: promo code ${code} does not match link ${url}`);
   if (u.searchParams.get('modal') !== 'deposit') throw new Error(`Day ${day}: link has no modal=deposit: ${url}`);
-  const nameDay = Number(name.match(/Bonus Day (\d+) Dec/)?.[1]);
-  if (nameDay !== day) {
+  if (name !== `Bonus Day ${dom} ${mon}`) {
     clientIssues.push({
-      title: `Links sheet, day ${day}: the "Bonus Name" says "${name}" (day ${nameDay || '?'}), expected "Bonus Day ${day} Dec".`,
+      title: `Links sheet, day ${day}: the "Bonus Name" says "${name}", expected "Bonus Day ${dom} ${mon}".`,
       body: 'Looks like a copy-paste slip. The link and promo code on that row are used as they are.',
     });
   }
@@ -77,11 +79,11 @@ for (const line of rowLines) {
   const game = eurText.match(/bet [\d.]+ (.+?) \d+ EUR\s*$/)?.[1] ?? null;
   if (!eur || !gbp) throw new Error(`Day ${day}: cannot read EUR/GBP blocks from "${rest}"`);
 
-  links.push({ day, date: `2026-12-${String(day).padStart(2, '0')}`, promo: code, deposit: url });
+  links.push({ day, date: new Date(Date.UTC(2026, 11, day)).toISOString().slice(0, 10), promo: code, deposit: url });
   sheetRows.push({ day, EUR: eur, GBP: gbp, MDL: mdl, PLN: pln, game });
 }
 links.sort((a, b) => a.day - b.day);
-if (links.some((l, i) => l.day !== i + 1)) throw new Error('Days are not 1..26 in order');
+if (links.some((l, i) => l.day !== i + 1)) throw new Error('Days are not 1..34 in order');
 fs.writeFileSync(path.join(dataDir, 'links.json'), JSON.stringify(links, null, 2) + '\n', 'utf8');
 
 // ---- diff: page (data/cards) vs links sheet -----------------------------------------------

@@ -98,6 +98,17 @@
 .intro__gifts {
   color: var(--accent);
 }
+/* "1. DEZEMBER – 3. JANUAR" and "1 GRUDNIA – 3 STYCZNIA" stay on one line on 320px phones (like Jackpot c3c9c9e) */
+@media (max-width: 340px) {
+  .intro__eyebrow {
+    gap: 6px;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+  .intro__dates {
+    padding: 6px 9px;
+  }
+}
 
 .intro__title {
   display: flex;

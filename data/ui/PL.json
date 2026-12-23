@@ -4,7 +4,7 @@
     "brand": "Top Win",
     "login": "Zaloguj się",
     "register": "Zarejestruj się",
-    "campaign_dates": "1–26 grudnia · 26 prezentów",
+    "campaign_dates": "1 grudnia – 3 stycznia · 34 prezenty",
     "campaign_title": "TOPWIN ŚWIĘTA",
     "title_a": "TOPWIN",
     "title_b": "ŚWIĘTA",
@@ -26,7 +26,7 @@
     "terms_conditions": "Regulamin",
     "how_it_works": "Jak to działa",
     "step1_title": "Wracaj codziennie",
-    "step1_body": "Każdego dnia, od 1 do 26 grudnia, odblokowuje się nowe miejsce.",
+    "step1_body": "Każdego dnia, od 1 grudnia do 3 stycznia, odblokowuje się nowe miejsce.",
     "step2_title": "Otwórz prezent",
     "step2_body": "Dotknij świecącego prezentu dnia, aby odkryć swój bonus.",
     "step3_title": "Wpłać i odbierz",
@@ -64,6 +64,14 @@
     "23": "Zimowy Teatr",
     "24": "Pałac Słodyczy",
     "25": "Gwiezdna Brama",
-    "26": "Pałac Świętego Mikołaja"
+    "26": "Pałac Świętego Mikołaja",
+    "27": "Zimowa Latarnia",
+    "28": "Piernikowa Ulica",
+    "29": "Wieża Księżycowego Blasku",
+    "30": "Chatka Krasnali",
+    "31": "Piekarnia Mikołaja",
+    "32": "Lodowy Most",
+    "33": "Bajkowa Wioska",
+    "34": "Stacja Latających Sań"
   }
 }

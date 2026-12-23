@@ -6,7 +6,7 @@
 // box starts 4px above the bottom of the "CHRISTMAS" box) is fine for English capitals, but an accent over a capital ("Ă" in RO "CRĂCIUN",
 // "Ä Ö Ü" in DE, "Â Î Ș Ț") reaches up into the line above.
 //
-// What it does, per market x width x page state (the page itself with today = several dates, and every opened gift card of all 26 days:
+// What it does, per market x width x page state (the page itself with today = several dates, and every opened gift card of all 34 days:
 // active / expired / locked):
 // 1. every visible text node of the page (or of the open card) is split into LINES with a Range per character (client-rect top);
 // 2. per line, with canvas measureText of the line's text (text-transform applied, the element's font): ink top / ink bottom relative to the
@@ -174,11 +174,11 @@ async function main() {
         const ctx = await browser.newContext({ viewport: { width, height: width <= 768 ? 844 : 900 }, deviceScaleFactor: 1 });
         const page = await ctx.newPage();
         const seen = new Set();
-        const dates = ALL_DATES ? Array.from({ length: 26 }, (_, i) => i + 1) : null;
+        const dates = ALL_DATES ? Array.from({ length: 34 }, (_, i) => i + 1) : null;
         let d = 1;
         for (let guard = 0; guard < 40; guard++) {
-          if (dates) { if (!dates.length) break; d = dates.shift(); } else if (seen.size >= 26) break;
-          const date = `2026-12-${String(d).padStart(2, '0')}`;
+          if (dates) { if (!dates.length) break; d = dates.shift(); } else if (seen.size >= 34) break;
+          const date = new Date(Date.UTC(2026, 11, d)).toISOString().slice(0, 10);
           await page.goto(`${base}/?date=${date}&market=${market}`, { waitUntil: 'networkidle' });
           await page.waitForSelector('.gift--active[data-open]');
           await page.evaluate(() => document.fonts.ready);
@@ -187,7 +187,7 @@ async function main() {
           const days = await page.evaluate(() => [...document.querySelectorAll('.gift[data-open]')].map((g) => +g.dataset.open));
           const fresh = days.filter((x) => !seen.has(x));
           days.forEach((x) => seen.add(x));
-          if (!dates) d = Math.min(26, Math.max(...seen) + Math.floor(days.length / 2) + 1);
+          if (!dates) d = Math.min(34, Math.max(...seen) + Math.floor(days.length / 2) + 1);
           if (PAGE_ONLY) continue;
           for (const day of fresh) {
             await page.evaluate((x) => document.querySelector(`.gift[data-open="${x}"]`).click(), day);

@@ -1302,6 +1302,406 @@
           "Pełny regulamin"
         ]
       }
+    },
+    {
+      "day": 27,
+      "date": "2026-12-27",
+      "location": "Zimowa Latarnia",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 81,
+        "text": "81 DARMOWYCH SPINÓW"
+      },
+      "game": "25 Cookies: Hit the Bonus",
+      "minDeposit": {
+        "value": 100,
+        "currency": "PLN",
+        "text": "Min. depozyt: 100 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 27 gru",
+      "raw": {
+        "active": [
+          "DZIEŃ 27 · 27 GRUDNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "81 DARMOWYCH SPINÓW",
+          "na 25 Cookies: Hit the Bonus",
+          "Min. depozyt: 100 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 27 gru",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 27 · 27 GRUDNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "81 DARMOWYCH SPINÓW",
+          "na 25 Cookies: Hit the Bonus",
+          "Min. depozyt: 100 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 27 gru",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 27 · 27 GRUDNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 27 grudnia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 27 gru",
+          "Pełny regulamin"
+        ]
+      }
+    },
+    {
+      "day": 28,
+      "date": "2026-12-28",
+      "location": "Piernikowa Ulica",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 83,
+        "text": "83 DARMOWE SPINY"
+      },
+      "game": "Thunder Coins: Hold and Win",
+      "minDeposit": {
+        "value": 110,
+        "currency": "PLN",
+        "text": "Min. depozyt: 110 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 28 gru",
+      "raw": {
+        "active": [
+          "DZIEŃ 28 · 28 GRUDNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "83 DARMOWE SPINY",
+          "na Thunder Coins: Hold and Win",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 28 gru",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 28 · 28 GRUDNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "83 DARMOWE SPINY",
+          "na Thunder Coins: Hold and Win",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 28 gru",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 28 · 28 GRUDNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 28 grudnia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 28 gru",
+          "Pełny regulamin"
+        ]
+      }
+    },
+    {
+      "day": 29,
+      "date": "2026-12-29",
+      "location": "Wieża Księżycowego Blasku",
+      "type": "bonus",
+      "amount": {
+        "percent": 45,
+        "max": 2000,
+        "currency": "PLN",
+        "text": "45% DO 2 000 PLN"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 100,
+        "currency": "PLN",
+        "text": "Min. depozyt: 100 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 29 gru",
+      "raw": {
+        "active": [
+          "DZIEŃ 29 · 29 GRUDNIA",
+          "ŚWIĄTECZNY BONUS",
+          "45% DO 2 000 PLN",
+          "Min. depozyt: 100 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 29 gru",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 29 · 29 GRUDNIA",
+          "ŚWIĄTECZNY BONUS",
+          "45% DO 2 000 PLN",
+          "Min. depozyt: 100 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 29 gru",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 29 · 29 GRUDNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 29 grudnia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 29 gru",
+          "Pełny regulamin"
+        ]
+      }
+    },
+    {
+      "day": 30,
+      "date": "2026-12-30",
+      "location": "Chatka Krasnali",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 78,
+        "text": "78 DARMOWYCH SPINÓW"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 110,
+        "currency": "PLN",
+        "text": "Min. depozyt: 110 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 30 gru",
+      "raw": {
+        "active": [
+          "DZIEŃ 30 · 30 GRUDNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "78 DARMOWYCH SPINÓW",
+          "na Sweet Bonanza Xmas",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 30 gru",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 30 · 30 GRUDNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "78 DARMOWYCH SPINÓW",
+          "na Sweet Bonanza Xmas",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 30 gru",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 30 · 30 GRUDNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 30 grudnia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 30 gru",
+          "Pełny regulamin"
+        ]
+      }
+    },
+    {
+      "day": 31,
+      "date": "2026-12-31",
+      "location": "Piekarnia Mikołaja",
+      "type": "bonus",
+      "amount": {
+        "percent": 55,
+        "max": 2500,
+        "currency": "PLN",
+        "text": "55% DO 2 500 PLN"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 135,
+        "currency": "PLN",
+        "text": "Min. depozyt: 135 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 31 gru",
+      "raw": {
+        "active": [
+          "DZIEŃ 31 · 31 GRUDNIA",
+          "ŚWIĄTECZNY BONUS",
+          "55% DO 2 500 PLN",
+          "Min. depozyt: 135 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 31 gru",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 31 · 31 GRUDNIA",
+          "ŚWIĄTECZNY BONUS",
+          "55% DO 2 500 PLN",
+          "Min. depozyt: 135 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 31 gru",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 31 · 31 GRUDNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 31 grudnia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 31 gru",
+          "Pełny regulamin"
+        ]
+      }
+    },
+    {
+      "day": 32,
+      "date": "2027-01-01",
+      "location": "Lodowy Most",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 99,
+        "text": "99 DARMOWYCH SPINÓW"
+      },
+      "game": "Big Bass Christmas - Frozen Lake",
+      "minDeposit": {
+        "value": 155,
+        "currency": "PLN",
+        "text": "Min. depozyt: 155 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 1 sty",
+      "raw": {
+        "active": [
+          "DZIEŃ 32 · 1 STYCZNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "99 DARMOWYCH SPINÓW",
+          "na Big Bass Christmas - Frozen Lake",
+          "Min. depozyt: 155 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 1 sty",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 32 · 1 STYCZNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "99 DARMOWYCH SPINÓW",
+          "na Big Bass Christmas - Frozen Lake",
+          "Min. depozyt: 155 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 1 sty",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 32 · 1 STYCZNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 1 stycznia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 1 sty",
+          "Pełny regulamin"
+        ]
+      }
+    },
+    {
+      "day": 33,
+      "date": "2027-01-02",
+      "location": "Bajkowa Wioska",
+      "type": "bonus",
+      "amount": {
+        "percent": 63,
+        "max": 2900,
+        "currency": "PLN",
+        "text": "63% DO 2 900 PLN"
+      },
+      "game": null,
+      "minDeposit": {
+        "value": 110,
+        "currency": "PLN",
+        "text": "Min. depozyt: 110 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 2 sty",
+      "raw": {
+        "active": [
+          "DZIEŃ 33 · 2 STYCZNIA",
+          "ŚWIĄTECZNY BONUS",
+          "63% DO 2 900 PLN",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 2 sty",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 33 · 2 STYCZNIA",
+          "ŚWIĄTECZNY BONUS",
+          "63% DO 2 900 PLN",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 2 sty",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 33 · 2 STYCZNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 2 stycznia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 2 sty",
+          "Pełny regulamin"
+        ]
+      }
+    },
+    {
+      "day": 34,
+      "date": "2027-01-03",
+      "location": "Stacja Latających Sań",
+      "type": "fs",
+      "amount": {
+        "freeSpins": 57,
+        "text": "57 DARMOWYCH SPINÓW"
+      },
+      "game": "Sweet Bonanza Xmas",
+      "minDeposit": {
+        "value": 110,
+        "currency": "PLN",
+        "text": "Min. depozyt: 110 PLN"
+      },
+      "wagering": "Wymagany obrót: x20",
+      "validUntil": "Ważne do: 23:59, 3 sty",
+      "raw": {
+        "active": [
+          "DZIEŃ 34 · 3 STYCZNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "57 DARMOWYCH SPINÓW",
+          "na Sweet Bonanza Xmas",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 3 sty",
+          "Wpłać i odbierz",
+          "Pełny regulamin"
+        ],
+        "expired": [
+          "DZIEŃ 34 · 3 STYCZNIA",
+          "ŚWIĄTECZNE DARMOWE SPINY",
+          "57 DARMOWYCH SPINÓW",
+          "na Sweet Bonanza Xmas",
+          "Min. depozyt: 110 PLN",
+          "Wymagany obrót: x20",
+          "Ważne do: 23:59, 3 sty",
+          "Prezent wygasł",
+          "Pełny regulamin"
+        ],
+        "locked": [
+          "DZIEŃ 34 · 3 STYCZNIA",
+          "PREZENT NIESPODZIANKA",
+          "Otwiera się 3 stycznia",
+          "Wróć jutro, aby odblokować ten prezent",
+          "Zablokowane · 3 sty",
+          "Pełny regulamin"
+        ]
+      }
     }
   ]
 }

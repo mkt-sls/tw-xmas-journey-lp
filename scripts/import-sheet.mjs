@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Turns data/source/sheet.json (the Top Win texts sheet, see extract-sheet.mjs) into the JSON the page uses:
-//   data/cards/<MARKET>.json  26 daily cards per market
+//   data/cards/<MARKET>.json  34 daily cards per market (RO_MDL, market off: 26)
 //   data/ui/<lang>.json       UI strings per language
 // Also writes the sheet-derived part of data/ISSUES.md (scripts/import-links.mjs adds the links part).
 // Re-run: node scripts/extract-sheet.mjs <texts.xlsx> && node scripts/import-sheet.mjs && node scripts/import-links.mjs
@@ -13,10 +13,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'data');
 const tabs = JSON.parse(fs.readFileSync(path.join(dataDir, 'source', 'sheet.json'), 'utf8')).tabs;
 
-const DAYS = 26;
+const DAYS = 34; // 1 December 2026 - 3 January 2027 (owner 2026-12-23; 26 before)
+const BASE_DAYS = 26; // days 27+ were added to the sheet later, in another layout: see normaliseExtraDays
+const calDate = (d) => new Date(Date.UTC(2026, 11, d)); // campaign day -> calendar date (day 32 = 1 January 2027)
+const domOf = (d) => calDate(d).getUTCDate(); // day of the month
+const isJan = (d) => calDate(d).getUTCMonth() === 0;
+// Tab RO has no days 27+ and the market is off: it stays at 26 days.
+const daysOf = (market) => (market.id === 'RO_MDL' ? BASE_DAYS : DAYS);
 
 // Market -> sheet tab, UI language file, currency. (markets.json and browser-map.json are kept by hand.)
-// uiCol = column of the language in the UI ELEMENT UI block (A1:D19); locCol = column in the LOCATION table (rows 27-52):
+// uiCol = column of the language in the UI ELEMENT UI block (A1:D19); locCol = column in the LOCATION table (rows 27-60):
 // that table is ordered day | RU | RO | EN | DE | NL (RU is not used).
 const MARKETS = [
   { id: 'DE', tab: 'DE', uiLang: 'DE', currency: 'EUR', uiCol: 1, locCol: 4 },
@@ -36,15 +42,16 @@ const MARKETS = [
 // Free-spin counts: numbers follow the links sheet (tab TW EUROPE).
 // Day 12 = 78 FS: confirmed by owner 2026-11-19 (links sheet says 78, texts sheet says 75 in all four tabs). The client should correct the texts sheet.
 const FS_OVERRIDES = { 12: { from: 75, to: 78 } };
-// "How it works" step 1 says "1-25 December" in every language; the campaign runs 1-26 December. Only the number changes.
+// "How it works" step 1 says "1-26 December" in the sheet; the campaign runs 1 December - 3 January (owner 2026-12-23). Only the
+// period changes. RO_MD is not extended (market off).
 const STEP1_OVERRIDES = {
-  EN: ['1–25 December', '1–26 December'],
-  DE: ['1. bis 25. Dezember', '1. bis 26. Dezember'],
-  NL: ['1 t/m 25 december', '1 t/m 26 december'],
+  EN: ['1–26 December', '1 December – 3 January'],
+  DE: ['1. bis 26. Dezember', '1. Dezember bis 3. Januar'],
+  NL: ['1 t/m 26 december', '1 december t/m 3 januari'],
   RO_MD: ['între 1 și 25 decembrie', 'între 1 și 26 decembrie'],
-  PL: ['od 1 do 25 grudnia', 'od 1 do 26 grudnia'],
-  RU: ['С 1 по 25 декабря', 'С 1 по 26 декабря'],
-  UA: ['З 1 по 25 грудня', 'З 1 по 26 грудня'],
+  PL: ['od 1 do 26 grudnia', 'od 1 grudnia do 3 stycznia'],
+  RU: ['С 1 по 26 декабря', 'С 1 декабря по 3 января'],
+  UA: ['З 1 по 26 грудня', 'З 1 грудня по 3 січня'],
 };
 
 // ---- Poland: our wording where the texts sheet has none (UI ELEMENT has no PL column). Listed in ISSUES.md. ----------------
@@ -54,7 +61,7 @@ const PL_UI = {
   terms_conditions: 'Regulamin',
   how_it_works: 'Jak to działa',
   step1_title: 'Wracaj codziennie',
-  step1_body: 'Każdego dnia, od 1 do 26 grudnia, odblokowuje się nowe miejsce.',
+  step1_body: 'Każdego dnia, od 1 grudnia do 3 stycznia, odblokowuje się nowe miejsce.',
   step2_title: 'Otwórz prezent',
   step2_body: 'Dotknij świecącego prezentu dnia, aby odkryć swój bonus.',
   step3_title: 'Wpłać i odbierz',
@@ -67,7 +74,7 @@ const RU_UI = {
   terms_conditions: 'Правила и условия',
   how_it_works: 'Как это работает',
   step1_title: 'Заходи каждый день',
-  step1_body: 'С 1 по 26 декабря каждый день открывается новая локация.',
+  step1_body: 'С 1 декабря по 3 января каждый день открывается новая локация.',
   step2_title: 'Открой подарок',
   step2_body: 'Нажми на сияющий подарок дня, чтобы узнать свой бонус.',
   step3_title: 'Пополнить и забрать',
@@ -78,7 +85,7 @@ const UA_UI = {
   terms_conditions: 'Правила та умови',
   how_it_works: 'Як це працює',
   step1_title: 'Заходь щодня',
-  step1_body: 'З 1 по 26 грудня щодня відкривається нова локація.',
+  step1_body: 'З 1 грудня по 3 січня щодня відкривається нова локація.',
   step2_title: 'Відкрий подарунок',
   step2_body: 'Натисни на сяйливий подарунок дня, щоб дізнатися свій бонус.',
   step3_title: 'Поповнити та забрати',
@@ -108,7 +115,7 @@ const plFsWords = (n) => (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 1
 const plFixes = { colon: 0, game: 0, plural: [] };
 function normalisePl() {
   const rows = tabs.PL;
-  for (let d = 1; d <= DAYS; d++) {
+  for (let d = 1; d <= BASE_DAYS; d++) {
     for (let i = 0; i < 3; i++) {
       const l = String(rows[d][i] ?? '').split('\n');
       const fix = (re, to) => l.forEach((x, k) => { if (re.test(x)) { l[k] = x.replace(re, to); plFixes.colon += 1; } });
@@ -128,6 +135,67 @@ function normalisePl() {
   }
 }
 normalisePl();
+
+// Days 27-34 (27 December - 3 January, added by the client 2026-12-23) are written differently from days 1-26 in every tab: other
+// labels ("Minimum deposit", "STORT & CLAIM"), free spins under "CHRISTMAS BONUS", the game line after the min deposit without "on".
+// One page needs one wording, so they are rebuilt on the client's own cards of the same tab: day 26 (bonus) and day 25 (free spins),
+// with the day, date, amount, min deposit and game of the new row. Numbers are taken as they are, per tab.
+// "Bet per free spin" exists only in tabs DE and NL and stays there as its own row after the min deposit.
+const JANUARY = {
+  DE: [['DEZ.', 'JAN.'], ['Dez.', 'Jan.']],
+  NL: [['DEC.', 'JAN.'], ['dec.', 'jan.']],
+  EN: [['DEC', 'JAN'], ['Dec', 'Jan']],
+  PL: [['GRUDNIA', 'STYCZNIA'], ['grudnia', 'stycznia'], ['gru', 'sty']],
+};
+function normaliseExtraDays(tab, currency) {
+  const rows = tabs[tab];
+  const split = (cell) => String(cell ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
+  for (let d = BASE_DAYS + 1; d <= DAYS; d++) {
+    const where = `${tab} day ${d}`;
+    const states = [0, 1, 2].map((i) => split(rows[d]?.[i]));
+    const src = states[0];
+    // same offer in the three states (only the line before the terms differs)
+    for (const s of states) if (s.slice(0, -2).join() !== src.slice(0, -2).join()) throw new Error(`${where}: the card states differ`);
+    const dom = domOf(d);
+    const jan = /JAN|STY/.test(src[0]);
+    if (!new RegExp(`^\\S+ ${d} · ${dom} `).test(src[0]) || jan !== isJan(d)) throw new Error(`${where}: unexpected day label "${src[0]}"`);
+    const pct = src[2].match(new RegExp(`^(\\d+)% .*?(\\d+) ${currency}$`));
+    const spins = src[2].match(/^(\d+) \D+$/);
+    const min = src[3].match(new RegExp(`: (\\d+) ${currency}$`));
+    const rest = src.slice(4, -2);
+    const game = spins ? rest.shift() : null;
+    const bet = spins && /: \d,\d\d [A-Z]{3}$/.test(rest[0]) ? rest.shift() : null;
+    if (!(pct || spins) || !min || rest.length !== 2 || !/: x20$/.test(rest[0]) || !new RegExp(`: 23:59, ${dom} `).test(rest[1])) {
+      throw new Error(`${where}: unexpected rows ${JSON.stringify(src)}`);
+    }
+    const from = spins ? 25 : 26;
+    const tpl = rows[from];
+    const redate = (line) => {
+      let out = line.replace(new RegExp(`· ${from}\\b`), `· ${dom}`).replace(new RegExp(`^(\\S+) ${from} ·`), `$1 ${d} ·`);
+      out = out.replace(new RegExp(`(23:59, )${from}\\b`), `$1${dom}`).replace(new RegExp(`^(\\D+)${from}( \\p{L}+\\.?)$`, 'u'), `$1${dom}$2`);
+      if (isJan(d)) for (const [a, b] of JANUARY[tab]) out = out.replace(new RegExp(`(\\d\\.? )${a.replace('.', '\\.')}$`), `$1${b}`);
+      return out;
+    };
+    const group = (n) => (currency === 'PLN' ? String(n).replace(/(\d)(?=\d{3}$)/, '$1 ') : String(n)); // tab PL: "2 200 PLN"
+    const offer = (line) =>
+      spins
+        ? tab === 'PL' ? `${spins[1]} ${plFsWords(Number(spins[1]))}` : line.replace(/^\d+/, spins[1])
+        : line.replace(/^\d+%/, `${pct[1]}%`).replace(new RegExp(`\\d[\\d ]* ${currency}$`), `${group(pct[2])} ${currency}`);
+    rows[d] = [0, 1, 2, 3].map((i) => {
+      const l = split(tpl[i]);
+      l[0] = redate(l[0]);
+      if (i === 3) return l.map((x, k) => (k ? redate(x) : x)).join('\n');
+      l[2] = offer(l[2]);
+      if (game) l[3] = l[3].replace(/^(\S+) .*$/, (_, on) => `${on} ${game}`);
+      const m = game ? 4 : 3;
+      l[m] = l[m].replace(new RegExp(`: \\d+ ${currency}$`), `: ${min[1]} ${currency}`);
+      l[m + 2] = redate(l[m + 2]);
+      if (bet) l.splice(m + 1, 0, bet);
+      return l.join('\n');
+    });
+  }
+}
+for (const [tab, currency] of [['DE', 'EUR'], ['NL', 'EUR'], ['EN', 'GBP'], ['PL', 'PLN']]) normaliseExtraDays(tab, currency);
 // UI strings the sheet has no column for: per market id (PL, RU, UA).
 const OWN_UI = { PL: PL_UI, RU: RU_UI, UA: UA_UI };
 
@@ -143,20 +211,23 @@ const CYR_CARD = {
     bonusType: 'РОЖДЕСТВЕНСКИЙ БОНУС', fsType: 'РОЖДЕСТВЕНСКИЕ ФРИСПИНЫ', upTo: 'ДО', fs: ['ФРИСПИН', 'ФРИСПИНА', 'ФРИСПИНОВ'], on: 'в',
     min: 'Мин. депозит', wagering: 'Вейджер', validUntil: 'Действует до', cta: 'ПОПОЛНИТЬ И ЗАБРАТЬ', credited: '✓ Бонус начислен',
     expired: 'Срок подарка истёк', terms: 'Полные правила и условия', surprise: 'ПОДАРОК-СЮРПРИЗ', opens: 'Откроется',
-    comeBack: 'Возвращайся завтра, чтобы открыть подарок', locked: 'Закрыто',
+    comeBack: 'Возвращайся завтра, чтобы открыть подарок', locked: 'Закрыто', bet: 'Ставка за фриспин',
+    jan: { monthCaps: 'ЯНВАРЯ', monthShort: 'янв.', monthLong: 'января' },
   },
   UA: {
     day: 'ДЕНЬ', monthCaps: 'ГРУДНЯ', monthShort: 'груд.', monthLong: 'грудня',
     bonusType: 'РІЗДВЯНИЙ БОНУС', fsType: 'РІЗДВЯНІ ФРІСПІНИ', upTo: 'ДО', fs: ['ФРІСПІН', 'ФРІСПІНИ', 'ФРІСПІНІВ'], on: 'у',
     min: 'Мін. депозит', wagering: 'Вейджер', validUntil: 'Діє до', cta: 'ПОПОВНИТИ ТА ЗАБРАТИ', credited: '✓ Бонус нараховано',
     expired: 'Термін дії подарунка минув', terms: 'Повні правила та умови', surprise: 'ПОДАРУНОК-СЮРПРИЗ', opens: 'Відкриється',
-    comeBack: 'Повертайся завтра, щоб відкрити подарунок', locked: 'Закрито',
+    comeBack: 'Повертайся завтра, щоб відкрити подарунок', locked: 'Закрито', bet: 'Ставка за фріспін',
+    jan: { monthCaps: 'СІЧНЯ', monthShort: 'січ.', monthLong: 'січня' },
   },
 };
 function buildCyrTab(lang) {
-  const w = CYR_CARD[lang];
   const rows = [tabs.DE[0]];
   for (let d = 1; d <= DAYS; d++) {
+    const w = { ...CYR_CARD[lang], ...(isJan(d) ? CYR_CARD[lang].jan : {}) };
+    const dom = domOf(d);
     const de = String(tabs.DE[d][0]).split('\n').map((x) => x.trim()).filter(Boolean);
     const pct = de[2].match(/^(\d+)% BIS ZU (\d+) EUR$/);
     const fsN = de[2].match(/^(\d+) FREISPIELE$/);
@@ -165,20 +236,23 @@ function buildCyrTab(lang) {
     if (fsN && !game) throw new Error(`DE day ${d}: expected a game line, got "${de[3]}"`);
     const at = fsN ? 4 : 3;
     const min = de[at].match(/^Mindesteinzahlung: (\d+) EUR$/)?.[1];
+    const bet = de[at + 1].match(/^Einsatz pro Freispiel: (\d,\d\d EUR)$/)?.[1];
+    if (bet) de.splice(at + 1, 1);
     const wager = de[at + 1].match(/^Umsatzanforderung: (x\d+)$/)?.[1];
-    const valid = de[at + 2].match(/^Gültig bis: (\d{1,2}:\d{2}), (\d+)\. Dez\.$/);
-    if (!min || !wager || !valid || Number(valid[2]) !== d) throw new Error(`DE day ${d}: unexpected rows ${JSON.stringify(de)}`);
-    const label = `${w.day} ${d} · ${d} ${w.monthCaps}`;
+    const valid = de[at + 2].match(/^Gültig bis: (\d{1,2}:\d{2}), (\d+)\. (Dez|Jan)\.$/);
+    if (!min || !wager || !valid || Number(valid[2]) !== dom || (valid[3] === 'Jan') !== isJan(d)) throw new Error(`DE day ${d}: unexpected rows ${JSON.stringify(de)}`);
+    const label = `${w.day} ${d} · ${dom} ${w.monthCaps}`;
     const body = [
       label,
       fsN ? w.fsType : w.bonusType,
       fsN ? `${fsN[1]} ${slavicPlural(Number(fsN[1]), w.fs)}` : `${pct[1]}% ${w.upTo} ${pct[2]} EUR`,
       ...(game ? [`${w.on} ${game}`] : []),
       `${w.min}: ${min} EUR`,
+      ...(bet ? [`${w.bet}: ${bet}`] : []),
       `${w.wagering}: ${wager}`,
-      `${w.validUntil}: ${valid[1]}, ${d} ${w.monthShort}`,
+      `${w.validUntil}: ${valid[1]}, ${dom} ${w.monthShort}`,
     ];
-    const locked = [label, w.surprise, `${w.opens} ${d} ${w.monthLong}`, w.comeBack, `${w.locked} · ${d} ${w.monthShort}`, w.terms];
+    const locked = [label, w.surprise, `${w.opens} ${dom} ${w.monthLong}`, w.comeBack, `${w.locked} · ${dom} ${w.monthShort}`, w.terms];
     rows.push([[...body, w.cta, w.terms], [...body, w.credited, w.terms], [...body, w.expired, w.terms], locked].map((l) => l.join('\n')));
   }
   return rows;
@@ -187,17 +261,19 @@ tabs.RU = buildCyrTab('RU');
 tabs.UA = buildCyrTab('UA');
 // Day 21 RO has no minimum-deposit line anywhere: see MDL_FOR_EUR below (22 -> 300 MDL).
 
-// Place names: UI ELEMENT, LOCATION title in A24, header in row 26, days 1-26 in rows 27-52.
+// Place names: UI ELEMENT, LOCATION title in A24, header in row 26, days 1-34 in rows 27-60 (column A = day of the month).
+// Days 27+ reuse names of earlier days (sheet 2026-12-23), so our PL and UA names are taken from the day with the same EN name.
 function readLocations(market) {
-  if (market.id === 'PL') return Object.fromEntries(Object.entries(PL_LOCATIONS).map(([k, v]) => [k, v]));
-  if (market.id === 'UA') return Object.fromEntries(Object.entries(UA_LOCATIONS).map(([k, v]) => [k, v]));
   const ui = tabs['UI ELEMENT'];
+  const own = { PL: PL_LOCATIONS, UA: UA_LOCATIONS }[market.id];
   if (!/LOCATION/i.test(ui[23]?.[0] ?? '')) throw new Error('UI ELEMENT A24 is not the LOCATION title');
   const out = {};
-  for (let d = 1; d <= DAYS; d++) {
+  const enName = (d) => String(ui[25 + d]?.[3] ?? '').trim();
+  const sameEn = (d) => Array.from({ length: BASE_DAYS }, (_, i) => i + 1).find((b) => enName(b) === enName(d));
+  for (let d = 1; d <= daysOf(market); d++) {
     const row = ui[25 + d];
-    if (Number(row?.[0]) !== d) throw new Error(`UI ELEMENT row ${26 + d}: expected day ${d}, got "${row?.[0]}"`);
-    const name = String(row[market.locCol] ?? '').trim();
+    if (Number(row?.[0]) !== domOf(d)) throw new Error(`UI ELEMENT row ${26 + d}: expected ${domOf(d)}, got "${row?.[0]}"`);
+    const name = own ? own[d] ?? own[sameEn(d)] : String(row[market.locCol] ?? '').trim();
     if (!name) throw new Error(`UI ELEMENT row ${26 + d}: empty place name for ${market.uiLang}`);
     out[String(d)] = name;
   }
@@ -215,10 +291,10 @@ const OWN = {
   login: { EN: 'Log in', DE: 'Anmelden', NL: 'Inloggen', RO_MD: 'Autentificare', PL: 'Zaloguj się', RU: 'Войти', UA: 'Увійти' },
   register: { EN: 'Register', DE: 'Registrieren', NL: 'Registreren', RO_MD: 'Înregistrare', PL: 'Zarejestruj się', RU: 'Регистрация', UA: 'Реєстрація' },
   campaign_dates: {
-    EN: '1–26 December · 26 gifts',
-    DE: '1.–26. Dezember · 26 Geschenke',
-    NL: '1–26 december · 26 cadeaus',
-    RO_MD: '1–26 decembrie · 26 cadouri', PL: '1–26 grudnia · 26 prezentów', RU: '1–26 декабря · 26 подарков', UA: '1–26 грудня · 26 подарунків',
+    EN: '1 December – 3 January · 34 gifts',
+    DE: '1. Dezember – 3. Januar · 34 Geschenke',
+    NL: '1 december – 3 januari · 34 cadeaus',
+    RO_MD: '1–26 decembrie · 26 cadouri', PL: '1 grudnia – 3 stycznia · 34 prezenty', RU: '1 декабря – 3 января · 34 подарка', UA: '1 грудня – 3 січня · 34 подарунки',
   },
   campaign_title: { EN: 'TOPWIN CHRISTMAS', DE: 'TOPWIN WEIHNACHTEN', NL: 'TOPWIN KERST', RO_MD: 'Călătoria de Crăciun', PL: 'TOPWIN ŚWIĘTA', RU: 'TOPWIN РОЖДЕСТВО', UA: 'TOPWIN РІЗДВО' },
   // title in two parts so each language picks its own break: part A white, part B orange gradient. title_join = '1': no gap between the parts on desktop (one word).
@@ -296,11 +372,12 @@ const MDL_FOR_EUR = { 22: 300, 25: 350, 28: 400, 30: 450, 35: 500 };
 // ---- cards ---------------------------------------------------------------------------------
 function buildCards(market) {
   const rows = tabs[market.tab];
-  if (!rows || rows.length < DAYS + 1) throw new Error(`Tab ${market.tab}: expected ${DAYS + 1} rows, got ${rows?.length}`);
+  const count = daysOf(market);
+  if (!rows || rows.length < count + 1) throw new Error(`Tab ${market.tab}: expected ${count + 1} rows, got ${rows?.length}`);
   const locations = readLocations(market);
   const days = [];
   let minLinePrefix = null;
-  for (let d = 1; d <= DAYS; d++) {
+  for (let d = 1; d <= count; d++) {
     const row = rows[d];
     const [active, credited, expired, locked] = [0, 1, 2, 3].map((i) => lines(row[i]));
     // Override: free-spin count follows the links sheet (see FS_OVERRIDES). The amount is line 3 (index 2) of every card state.
@@ -353,20 +430,21 @@ function buildCards(market) {
     }
     // Layout check (after a patch the arrays are one line longer than the sheet's).
     const n = active.length;
-    if (n !== (kind === 'fs' ? 9 : 8)) throw new Error(`${market.tab} day ${d}: unexpected active line count ${n}`);
+    const hasBet = /: \d,\d\d [A-Z]{3}$/.test(active[minIdx + 1]); // "bet per free spin" row, days 27+ of DE / NL / RU / UA
+    if (n !== (kind === 'fs' ? 9 : 8) + (hasBet ? 1 : 0)) throw new Error(`${market.tab} day ${d}: unexpected active line count ${n}`);
     if (locked.length !== 6) throw new Error(`${market.tab} day ${d}: unexpected locked line count ${locked.length}`);
     if (expired.length !== n || credited.length !== n) throw new Error(`${market.tab} day ${d}: states differ in line count`);
     // Wagering and valid-until rows follow the min deposit (texts sheet 2026-11-26): "Wagering: x20", "Valid until: 23:59, 1 Dec".
     // The card draws every row between the min deposit and the CTA from raw (card.js), so these fields only check the layout.
-    const wagering = active[minIdx + 1];
-    const validUntil = active[minIdx + 2];
+    const wagering = active[minIdx + (hasBet ? 2 : 1)];
+    const validUntil = active[minIdx + (hasBet ? 3 : 2)];
     if (!/:\s*x\d+$/.test(wagering)) throw new Error(`${market.tab} day ${d}: expected a wagering row, got "${wagering}"`);
     if (!/:\s*\d{1,2}:\d{2},\s/.test(validUntil)) throw new Error(`${market.tab} day ${d}: expected a valid-until row, got "${validUntil}"`);
-    if (!new RegExp(`\\b${d}\\b`).test(validUntil.replace(/^.*?:\s*\d{1,2}:\d{2},/, ''))) throw new Error(`${market.tab} day ${d}: valid-until row is for another day: "${validUntil}"`);
+    if (!new RegExp(`\\b${domOf(d)}\\b`).test(validUntil.replace(/^.*?:\s*\d{1,2}:\d{2},/, ''))) throw new Error(`${market.tab} day ${d}: valid-until row is for another day: "${validUntil}"`);
 
     days.push({
       day: d,
-      date: `2026-12-${String(d).padStart(2, '0')}`,
+      date: calDate(d).toISOString().slice(0, 10),
       location: locations[String(d)], // UI ELEMENT, LOCATION table
       type: kind,
       amount,
@@ -398,7 +476,7 @@ function buildUi(market, cards) {
   };
   for (const [k, v] of Object.entries(sheetUi)) if (!v) throw new Error(`UI ELEMENT: missing ${k} for ${lang}`);
 
-  // Step 1 body in the sheet says "1–25 December"; the campaign runs 1–26 (see STEP1_OVERRIDES). Everything else stays as in the sheet.
+  // Step 1 body in the sheet says "1–26 December"; the campaign runs until 3 January (see STEP1_OVERRIDES). Everything else stays as in the sheet.
   const [from, to] = STEP1_OVERRIDES[lang];
   if (!sheetUi.step1_body.includes(to)) {
     if (!sheetUi.step1_body.includes(from)) throw new Error(`UI ELEMENT step1_body for ${lang} has neither "${from}" nor "${to}": ${sheetUi.step1_body}`);
